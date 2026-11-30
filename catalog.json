@@ -1834,7 +1834,7 @@
     "full_name",
     "profile_url"
    ],
-   "searchUrl": "https://floridaparcels.com/search/voter/name/?n=${lastName|upcase}+${firstName|upcase}",
+   "searchUrl": "https://floridaparcels.com/search/owner/?s_ownn=${lastName|upcase}%2C+${firstName|upcase}&v=",
    "verification": "none",
    "website": "https://floridaparcels.com/"
   },
@@ -2306,19 +2306,17 @@
    "channel": "web_form",
    "confidence": "untested",
    "email": "privacy@infotracer.com",
-   "flags": [
-    "captcha",
-    "search_from_ddg"
-   ],
+   "flags": [],
    "id": "infotracer-com",
    "name": "InfoTracer",
    "optOutUrl": "https://members.infotracer.com/removeMyData",
    "relistDays": 90,
    "requiredFields": [
-    "email"
+    "city_state",
+    "email",
+    "full_name"
    ],
-   "searchUrl": "https://members.infotracer.com/removeMyData?fname=${firstName}&lname=${lastName}&city=${city}&state=${state|upcase}&multiple=1",
-   "verification": "email_link",
+   "verification": "none",
    "website": "https://infotracer.com/"
   },
   {
@@ -4363,16 +4361,20 @@
   {
    "category": "people_search",
    "channel": "web_form",
-   "confidence": "listed",
+   "confidence": "untested",
    "email": "support@publicdatacheck.com",
+   "flags": [],
    "id": "publicdatacheck-com",
    "name": "Public Data Check",
    "optOutUrl": "https://www.publicdatacheck.com/help-center/privacy-requests",
    "relistDays": 90,
    "requiredFields": [
+    "birth_year",
+    "city_state",
+    "email",
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.publicdatacheck.com/"
   },
   {
@@ -4408,16 +4410,20 @@
   {
    "category": "people_search",
    "channel": "web_form",
-   "confidence": "listed",
+   "confidence": "untested",
    "email": "support@publicrecordreports.com",
+   "flags": [],
    "id": "publicrecordreports-com",
    "name": "Public Record Reports",
    "optOutUrl": "https://www.publicrecordreports.com/help-center/privacy-requests",
    "relistDays": 90,
    "requiredFields": [
+    "birth_year",
+    "city_state",
+    "email",
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.publicrecordreports.com/"
   },
   {
@@ -4954,16 +4960,20 @@
   {
    "category": "people_search",
    "channel": "web_form",
-   "confidence": "listed",
+   "confidence": "untested",
    "email": "support@searchpublicrecords.com",
+   "flags": [],
    "id": "searchpublicrecords-com",
    "name": "SearchPublicRecords.com",
    "optOutUrl": "https://www.searchpublicrecords.com/help-center/privacy-requests",
    "relistDays": 90,
    "requiredFields": [
+    "birth_year",
+    "city_state",
+    "email",
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.searchpublicrecords.com/"
   },
   {
@@ -5276,16 +5286,23 @@
   {
    "category": "people_search",
    "channel": "web_form",
-   "confidence": "listed",
+   "confidence": "untested",
    "email": "support@staterecords.org",
+   "flags": [
+    "removal_via_parent"
+   ],
    "id": "staterecords-org",
    "name": "StateRecords.org",
-   "optOutUrl": "https://staterecords.org/optout",
+   "notes": "Opt-out is offered through InfoTracer (infotracer.com). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
+   "optOutUrl": "https://members.infotracer.com/removeMyData",
+   "owner": "InfoTracer",
    "relistDays": 90,
    "requiredFields": [
+    "city_state",
+    "email",
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "none",
    "website": "https://staterecords.org/"
   },
   {
@@ -6831,6 +6848,30 @@
    "searchUrl": "https://dashboard.vehiclehistory.us/opt-out/records?name=${firstName}%20${lastName}&city=${city|downcase}&state=${state|upcase}&cityState=${city},%20${state|upcase}",
    "verification": "none",
    "website": "https://vehiclehistory.us"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "untested",
+   "flags": [
+    "removal_via_parent",
+    "search_from_ddg"
+   ],
+   "id": "vehiclerelatedrecords-com",
+   "name": "Vehicle Related Records",
+   "notes": "Opt-out is offered through Kids Live Safe (kidslivesafe.com). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
+   "optOutUrl": "https://www.kidslivesafe.com/help-center/privacy-requests",
+   "owner": "Kids Live Safe",
+   "relistDays": 90,
+   "requiredFields": [
+    "birth_year",
+    "city_state",
+    "email",
+    "full_name"
+   ],
+   "searchUrl": "https://vehiclerelatedrecords.com/results.php?sptp=Drivers&sbid=Driving&first=${firstName}&last=${lastName}&city=${city}&state=${state}",
+   "verification": "email_link",
+   "website": "https://vehiclerelatedrecords.com"
   },
   {
    "category": "people_search",
@@ -20406,5 +20447,5 @@
    "website": "https://zeotap.com"
   }
  ],
- "version": 20261123233531
+ "version": 20261130191808
 }
