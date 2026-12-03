@@ -10,6 +10,9 @@ on:
   push:
     branches: [main]
     paths: ["tools/build_spam_numbers.py", ".github/workflows/spam-numbers.yml"]
+  # On a pull request the list is only built (proves the FTC files can be read), never published.
+  pull_request:
+    paths: ["tools/build_spam_numbers.py", ".github/workflows/spam-numbers.yml"]
 
 permissions:
   contents: write
@@ -34,10 +37,13 @@ jobs:
         run: |
           set +e
           python3 tools/build_spam_numbers.py spam-numbers.txt 30 2
-          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          # A pull request must show whether the FTC files can be read at all.
+          if [ "${{ github.event_name }}" = "pull_request" ] && [ "$rc" != "0" ]; then exit 1; fi
 
       - name: Publish
-        if: steps.build.outputs.rc == '0'
+        if: steps.build.outputs.rc == '0' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
