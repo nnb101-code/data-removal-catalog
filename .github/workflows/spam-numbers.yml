@@ -1,0 +1,48 @@
+# Builds the spam call list for the app's call blocker from the FTC's public Do Not Call complaint files
+# and publishes it as the release asset spam-numbers/spam-numbers.txt (not committed, so git stays small).
+# If the FTC files can't be read, the last published list stays.
+name: Spam numbers
+
+on:
+  schedule:
+    - cron: "41 18 * * 1-5" # weekdays 18:41 UTC, after the FTC's noon Eastern update
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/build_spam_numbers.py", ".github/workflows/spam-numbers.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spam-numbers
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build the list
+        id: build
+        run: |
+          set +e
+          python3 tools/build_spam_numbers.py spam-numbers.txt 30 2
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        if: steps.build.outputs.rc == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view spam-numbers >/dev/null 2>&1 || \
+            gh release create spam-numbers --title "Spam call numbers" \
+              --notes "Phone numbers reported to the FTC as unwanted calls (2+ reports in 30 days). Public domain data. Rebuilt every weekday."
+          gh release upload spam-numbers spam-numbers.txt --clobber
+          wc -l spam-numbers.txt
