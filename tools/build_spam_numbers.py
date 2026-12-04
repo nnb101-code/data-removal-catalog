@@ -140,7 +140,9 @@ def main() -> int:
         if numbers is None:
             text = fetch(day)
             numbers = numbers_in(text) if text is not None else None
-        if numbers is None:
+        # An empty day is usually one the FTC has not published yet (it lags a day or two): tried again next run.
+        if not numbers:
+            print(f"{day}: no data yet")
             continue
         known[day.isoformat()] = numbers
         fetched += 1
