@@ -5,9 +5,11 @@ name: Spam numbers
 
 on:
   schedule:
-    # Every 2 hours: one FTC day is ~19,000 complaints (~380 API pages) and the free key allows 1,000 pages an
-    # hour, so each run reads up to 2 new days; the first 30 days fill in within about a day.
-    - cron: "17 */2 * * *"
+    # Every 2 hours (minute 43, to stay off the busy top of the hour; GitHub skipped the first scheduled runs).
+    # One FTC day is ~19,000 complaints (~380 API pages) and the free key allows 1,000 pages an hour, so each
+    # round reads up to 2 new days. Until 30 days are in, a run keeps going: it waits an hour and reads again,
+    # up to 5 rounds, so the list fills in even if GitHub skips scheduled runs (public repo: no minutes cost).
+    - cron: "43 1-23/2 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,7 +28,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # 5 rounds with an hour's wait between them.
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v5
 
@@ -34,30 +37,38 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build the list
-        id: build
+      - name: Build and publish the list
         env:
           # Free key from https://api.data.gov/signup/ (repository secret). Without it the CSV files are tried.
           FTC_API_KEY: ${{ secrets.FTC_API_KEY }}
           GH_TOKEN: ${{ github.token }}
-          # A pull request only proves the data can be read (one day); a scheduled run reads up to 8 new days.
+          EVENT: ${{ github.event_name }}
+          # A pull request only proves the data can be read (one day, nothing published).
           MAX_NEW_DAYS: ${{ github.event_name == 'pull_request' && '1' || '2' }}
         run: |
           set +e
           gh release download spam-numbers --pattern days.json 2>/dev/null || true
-          python3 tools/build_spam_numbers.py spam-numbers.txt days.json 30 5
-          rc=$?
-          echo "rc=$rc" >> "$GITHUB_OUTPUT"
-          # A pull request must show whether the FTC files can be read at all.
-          if [ "${{ github.event_name }}" = "pull_request" ] && [ "$rc" != "0" ]; then exit 1; fi
-
-      - name: Publish
-        if: steps.build.outputs.rc == '0' && github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view spam-numbers >/dev/null 2>&1 || \
-            gh release create spam-numbers --title "Spam call numbers" \
-              --notes "Phone numbers reported to the FTC as unwanted calls (reported on 2+ days or 5+ times in 30 days). Public domain data. Rebuilt every 2 hours."
-          gh release upload spam-numbers spam-numbers.txt days.json --clobber
-          wc -l spam-numbers.txt
+          rounds=5
+          [ "$EVENT" = "pull_request" ] && rounds=1
+          for round in $(seq 1 "$rounds"); do
+            echo "--- round $round of $rounds"
+            python3 tools/build_spam_numbers.py spam-numbers.txt days.json 30 5
+            rc=$?
+            # A pull request must show whether the FTC files can be read at all.
+            if [ "$EVENT" = "pull_request" ]; then exit "$rc"; fi
+            if [ "$rc" = "0" ]; then
+              gh release view spam-numbers >/dev/null 2>&1 || \
+                gh release create spam-numbers --title "Spam call numbers" \
+                  --notes "Phone numbers reported to the FTC as unwanted calls (reported on 2+ days or 5+ times in 30 days). Public domain data. Rebuilt every 2 hours."
+              gh release upload spam-numbers spam-numbers.txt days.json --clobber || echo "upload failed"
+              wc -l < spam-numbers.txt
+            fi
+            # The newest 1-2 days are often not published by the FTC yet, so 28 days counts as full.
+            have=$(python3 -c 'import json,sys
+          try: print(len(json.load(open("days.json"))))
+          except Exception: print(0)')
+            echo "days kept: $have"
+            if [ "$have" -ge 28 ] || [ "$round" = "$rounds" ]; then break; fi
+            sleep 3660
+          done
+          exit 0
