@@ -7,6 +7,7 @@ This keeps numbers reported at least MIN_REPORTS times in the last DAYS days, so
 spoofed report does not block a real person's phone. Output: one 10-digit US number per line, sorted.
 
 Usage: build_spam_numbers.py OUT_FILE [DAYS_JSON] [DAYS] [MIN_REPORTS]
+A number is kept when reported on 2+ different days or MIN_REPORTS+ times (default 5).
 Env: FTC_API_KEY (free, api.data.gov), MAX_NEW_DAYS (days read per run; the API allows 1,000 requests an hour).
 Exit code 0 also when some days are missing (weekends, holidays); 2 when no file could be read at all,
 so the workflow keeps the last published list instead of replacing it with an empty one.
@@ -76,11 +77,17 @@ def fetch(day: dt.date) -> str | None:
 API = "https://api.ftc.gov/v0/dnc-complaints"
 
 
+class RateLimited(Exception):
+    """The key's hourly limit is used up: stop this run, keep what was read."""
+
+
 def fetch_api(day: dt.date, key: str) -> list[str] | None:
     """All reported numbers of one day from the FTC API (50 per page). None when the API can't be read."""
     out: list[str] = []
+    # The API's pages overlap (its order is not stable), so each complaint is counted once, by its "seq" id.
+    seen: set[str] = set()
     offset = 0
-    while offset < 20000:
+    while offset < 60000:
         query = urllib.parse.urlencode({
             "api_key": key,
             "created_date": f'"{day.isoformat()}"',
@@ -94,17 +101,28 @@ def fetch_api(day: dt.date, key: str) -> list[str] | None:
                     page = json.loads(r.read().decode("utf-8"))
                 break
             except urllib.error.HTTPError as e:
-                if e.code == 429 and attempt < 2:
-                    time.sleep(60)
+                if e.code == 429:
+                    raise RateLimited() from e
+                if attempt < 2 and e.code >= 500:
+                    time.sleep(10)
                     continue
+                # A day read only in part is not kept: it is read again whole on a later run.
                 print(f"{day}: API error {e.code}")
-                return out or None
+                return None
             except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+                if attempt < 2:
+                    time.sleep(10)
+                    continue
                 print(f"{day}: API not read ({e})")
-                return out or None
+                return None
         rows = page.get("data") or []
         for row in rows:
-            n = normalize(str((row.get("attributes") or {}).get("company-phone-number") or ""))
+            attrs = row.get("attributes") or {}
+            cid = str(attrs.get("seq") or row.get("id") or "")
+            if cid and cid in seen:
+                continue
+            seen.add(cid)
+            n = normalize(str(attrs.get("company-phone-number") or ""))
             if n:
                 out.append(n)
         if len(rows) < 50:
@@ -117,8 +135,8 @@ def main() -> int:
     out_file = sys.argv[1]
     days_file = sys.argv[2] if len(sys.argv) > 2 else "days.json"
     days = int(sys.argv[3]) if len(sys.argv) > 3 else 30
-    min_reports = int(sys.argv[4]) if len(sys.argv) > 4 else 2
-    max_new_days = int(os.environ.get("MAX_NEW_DAYS", "8"))
+    min_reports = int(sys.argv[4]) if len(sys.argv) > 4 else 5
+    max_new_days = int(os.environ.get("MAX_NEW_DAYS", "2"))
     key = os.environ.get("FTC_API_KEY", "").strip()
     # Numbers per day already read in earlier runs (kept as a release asset), so each run reads only new days.
     try:
@@ -136,7 +154,11 @@ def main() -> int:
             continue
         # The FTC's daily CSV files refuse data-center addresses (GitHub's servers get 403); its API works with
         # a free api.data.gov key, so that is used first when the repository has one.
-        numbers = fetch_api(day, key) if key else None
+        try:
+            numbers = fetch_api(day, key) if key else None
+        except RateLimited:
+            print(f"{day}: hourly API limit reached; the next run continues")
+            break
         if numbers is None:
             text = fetch(day)
             numbers = numbers_in(text) if text is not None else None
@@ -150,15 +172,20 @@ def main() -> int:
         print("No FTC data could be read; keeping the last published list.")
         return 2
     counts: dict[str, int] = {}
+    days_seen: dict[str, int] = {}
     for numbers in known.values():
         for n in numbers:
             counts[n] = counts.get(n, 0) + 1
-    keep = sorted(n for n, c in counts.items() if c >= min_reports)
+        for n in set(numbers):
+            days_seen[n] = days_seen.get(n, 0) + 1
+    # Spam numbers are reported again and again. A real person's number that a robocaller faked once gets a few
+    # reports on one day; so a number is kept when reported on 2+ different days, or [min_reports]+ times in all.
+    keep = sorted(n for n, c in counts.items() if days_seen[n] >= 2 or c >= min_reports)
     with open(days_file, "w", encoding="utf-8") as f:
         json.dump(known, f, separators=(",", ":"))
     with open(out_file, "w", encoding="ascii") as f:
         f.write("\n".join(keep) + "\n")
-    print(f"{fetched} new days, {len(known)} days kept, {len(counts)} numbers, {len(keep)} reported {min_reports}+ times")
+    print(f"{fetched} new days, {len(known)} days kept, {len(counts)} numbers, {len(keep)} kept")
     return 0
 
 

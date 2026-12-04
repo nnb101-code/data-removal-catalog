@@ -5,7 +5,9 @@ name: Spam numbers
 
 on:
   schedule:
-    - cron: "41 18 * * 1-5" # weekdays 18:41 UTC, after the FTC's noon Eastern update
+    # Every 2 hours: one FTC day is ~19,000 complaints (~380 API pages) and the free key allows 1,000 pages an
+    # hour, so each run reads up to 2 new days; the first 30 days fill in within about a day.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,7 +26,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
 
@@ -39,11 +41,11 @@ jobs:
           FTC_API_KEY: ${{ secrets.FTC_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           # A pull request only proves the data can be read (one day); a scheduled run reads up to 8 new days.
-          MAX_NEW_DAYS: ${{ github.event_name == 'pull_request' && '1' || '8' }}
+          MAX_NEW_DAYS: ${{ github.event_name == 'pull_request' && '1' || '2' }}
         run: |
           set +e
           gh release download spam-numbers --pattern days.json 2>/dev/null || true
-          python3 tools/build_spam_numbers.py spam-numbers.txt days.json 30 2
+          python3 tools/build_spam_numbers.py spam-numbers.txt days.json 30 5
           rc=$?
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           # A pull request must show whether the FTC files can be read at all.
@@ -56,6 +58,6 @@ jobs:
         run: |
           gh release view spam-numbers >/dev/null 2>&1 || \
             gh release create spam-numbers --title "Spam call numbers" \
-              --notes "Phone numbers reported to the FTC as unwanted calls (2+ reports in 30 days). Public domain data. Rebuilt every weekday."
+              --notes "Phone numbers reported to the FTC as unwanted calls (reported on 2+ days or 5+ times in 30 days). Public domain data. Rebuilt every 2 hours."
           gh release upload spam-numbers spam-numbers.txt days.json --clobber
           wc -l spam-numbers.txt
