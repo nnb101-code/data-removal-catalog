@@ -24,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
 
@@ -34,9 +34,16 @@ jobs:
 
       - name: Build the list
         id: build
+        env:
+          # Free key from https://api.data.gov/signup/ (repository secret). Without it the CSV files are tried.
+          FTC_API_KEY: ${{ secrets.FTC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          # A pull request only proves the data can be read (one day); a scheduled run reads up to 8 new days.
+          MAX_NEW_DAYS: ${{ github.event_name == 'pull_request' && '1' || '8' }}
         run: |
           set +e
-          python3 tools/build_spam_numbers.py spam-numbers.txt 30 2
+          gh release download spam-numbers --pattern days.json 2>/dev/null || true
+          python3 tools/build_spam_numbers.py spam-numbers.txt days.json 30 2
           rc=$?
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           # A pull request must show whether the FTC files can be read at all.
@@ -50,5 +57,5 @@ jobs:
           gh release view spam-numbers >/dev/null 2>&1 || \
             gh release create spam-numbers --title "Spam call numbers" \
               --notes "Phone numbers reported to the FTC as unwanted calls (2+ reports in 30 days). Public domain data. Rebuilt every weekday."
-          gh release upload spam-numbers spam-numbers.txt --clobber
+          gh release upload spam-numbers spam-numbers.txt days.json --clobber
           wc -l spam-numbers.txt
