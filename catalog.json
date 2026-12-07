@@ -169,6 +169,9 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "untested",
+   "flags": [
+    "search_from_ddg"
+   ],
    "id": "menstoppingviolence",
    "name": "Men Stopping Violence (people pages)",
    "notes": "Find the listing URL, paste it in the opt-out page, then confirm by email link.",
@@ -179,7 +182,7 @@
     "profile_url",
     "email"
    ],
-   "searchUrl": "https://www.menstoppingviolence.org/people/",
+   "searchUrl": "https://www.menstoppingviolence.org/people/${firstName|downcase|hyphenated}-${lastName|downcase|hyphenated}/?state=${state|downcase}&city=${city}",
    "verification": "email_link",
    "website": "https://www.menstoppingviolence.org"
   },
@@ -4363,7 +4366,9 @@
    "channel": "web_form",
    "confidence": "untested",
    "email": "support@publicdatacheck.com",
-   "flags": [],
+   "flags": [
+    "captcha"
+   ],
    "id": "publicdatacheck-com",
    "name": "Public Data Check",
    "optOutUrl": "https://www.publicdatacheck.com/help-center/privacy-requests",
@@ -4380,16 +4385,24 @@
   {
    "category": "people_search",
    "channel": "web_form",
-   "confidence": "listed",
+   "confidence": "untested",
    "email": "support@publicinfoservices.com",
+   "flags": [
+    "removal_via_parent"
+   ],
    "id": "publicinfoservices-com",
    "name": "Public Information Services",
-   "optOutUrl": "https://www.publicinfoservices.com/help-center/privacy-requests",
+   "notes": "Opt-out is offered through Kids Live Safe (kidslivesafe.com). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
+   "optOutUrl": "https://www.kidslivesafe.com/help-center/privacy-requests",
+   "owner": "Kids Live Safe",
    "relistDays": 90,
    "requiredFields": [
+    "birth_year",
+    "city_state",
+    "email",
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.publicinfoservices.com/"
   },
   {
@@ -4412,7 +4425,9 @@
    "channel": "web_form",
    "confidence": "untested",
    "email": "support@publicrecordreports.com",
-   "flags": [],
+   "flags": [
+    "captcha"
+   ],
    "id": "publicrecordreports-com",
    "name": "Public Record Reports",
    "optOutUrl": "https://www.publicrecordreports.com/help-center/privacy-requests",
@@ -4634,16 +4649,24 @@
   {
    "category": "people_search",
    "channel": "web_form",
-   "confidence": "listed",
+   "confidence": "untested",
    "email": "support@quickpublicrecords.com",
+   "flags": [
+    "removal_via_parent"
+   ],
    "id": "quickpublicrecords-com",
    "name": "Quick Public Records",
-   "optOutUrl": "https://www.quickpublicrecords.com/help-center/privacy-requests",
+   "notes": "Opt-out is offered through Kids Live Safe (kidslivesafe.com). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
+   "optOutUrl": "https://www.kidslivesafe.com/help-center/privacy-requests",
+   "owner": "Kids Live Safe",
    "relistDays": 90,
    "requiredFields": [
+    "birth_year",
+    "city_state",
+    "email",
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.quickpublicrecords.com/"
   },
   {
@@ -4962,7 +4985,9 @@
    "channel": "web_form",
    "confidence": "untested",
    "email": "support@searchpublicrecords.com",
-   "flags": [],
+   "flags": [
+    "captcha"
+   ],
    "id": "searchpublicrecords-com",
    "name": "SearchPublicRecords.com",
    "optOutUrl": "https://www.searchpublicrecords.com/help-center/privacy-requests",
@@ -5224,7 +5249,9 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "untested",
-   "flags": [],
+   "flags": [
+    "captcha"
+   ],
    "id": "spydialer-com",
    "name": "SpyDialer",
    "optOutUrl": "https://www.spydialer.com/optout",
@@ -5242,7 +5269,9 @@
    "channel": "web_form",
    "confidence": "untested",
    "email": "deletemyinfo@spyfly.com",
-   "flags": [],
+   "flags": [
+    "captcha"
+   ],
    "id": "spyfly-com",
    "name": "SpyFly",
    "optOutUrl": "https://www.spyfly.com/help-center/privacy-requests",
@@ -6470,6 +6499,22 @@
    "searchUrl": "https://newenglandfacts.com/profile/search?fname=${firstName}&lname=${lastName}&state=${state}&city=${city}&fage=${age|ageRange}",
    "verification": "email_link",
    "website": "https://newenglandfacts.com"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "untested",
+   "flags": [],
+   "id": "nictusa-com",
+   "name": "Nictusa",
+   "optOutUrl": "https://nictusa.com/privacy-control/",
+   "relistDays": 90,
+   "requiredFields": [
+    "email",
+    "profile_url"
+   ],
+   "verification": "email_link",
+   "website": "https://nictusa.com"
   },
   {
    "category": "people_search",
@@ -20447,5 +20492,5 @@
    "website": "https://zeotap.com"
   }
  ],
- "version": 20261130191808
+ "version": 20261207194008
 }
