@@ -421,21 +421,6 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "privacy@411.info",
-   "id": "411-info",
-   "name": "411.info",
-   "optOutUrl": "https://411.info/manage/",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://411.info"
-  },
-  {
-   "category": "people_search",
    "channel": "email",
    "confidence": "listed",
    "email": "support@addressscoop.com",
@@ -462,6 +447,20 @@
    ],
    "verification": "unknown",
    "website": "https://www.addresses.com/"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
+   "id": "addresssearch-com",
+   "name": "AddressSearch.com",
+   "optOutUrl": "https://www.addresssearch.com/remove-info.php",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://www.addresssearch.com/"
   },
   {
    "category": "people_search",
@@ -773,7 +772,7 @@
    "email": "support@verifyrecords.com",
    "id": "arrestwarrant-org",
    "name": "ArrestWarrant.org",
-   "optOutUrl": "https://ms.arrestwarrant.org/InfoPayOpt-OutNew.pdf",
+   "optOutUrl": "https://ms.arrestwarrant.org/InfoPay%20Opt-Out%20New.pdf",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -885,20 +884,6 @@
    ],
    "verification": "unknown",
    "website": "https://backgroundchecks.me/"
-  },
-  {
-   "category": "people_search",
-   "channel": "email",
-   "confidence": "listed",
-   "email": "info@baycollective.com",
-   "id": "bayparcels-com",
-   "name": "Bay Collective IP, LLC",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://bayparcels.com/"
   },
   {
    "category": "people_search",
@@ -1144,59 +1129,6 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "listed",
-   "email": "support@clustermaps.net",
-   "id": "clustermaps-net",
-   "name": "Clustermaps.NET",
-   "optOutUrl": "https://clustermaps.net/opt-out/",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://clustermaps.net/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "untested",
-   "email": "support@clustrmaps.com",
-   "flags": [
-    "captcha",
-    "removal_via_parent",
-    "search_from_ddg"
-   ],
-   "id": "clustrmaps-com",
-   "name": "ClustrMaps",
-   "notes": "Opt-out is offered through Neighbor Report (neighbor.report). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
-   "optOutUrl": "https://neighbor.report/remove",
-   "owner": "Neighbor Report",
-   "relistDays": 90,
-   "requiredFields": [
-    "email"
-   ],
-   "searchUrl": "https://clustrmaps.com/persons/${firstName|hyphenated}-${lastName|hyphenated}/${state|stateFull|capitalize|hyphenated}/${city|hyphenated}",
-   "verification": "none",
-   "website": "https://clustrmaps.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "support@cocofinder.net",
-   "id": "cocofinder-net",
-   "name": "CocoFinder",
-   "optOutUrl": "https://cocofinder.net/remove-my-info",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://cocofinder.net/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
    "email": "privacy@infotracer.com",
    "id": "coloradoarrests-org",
    "name": "Colorado Arrests",
@@ -1295,20 +1227,6 @@
    ],
    "verification": "unknown",
    "website": "https://contractorscalifornia.org/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "id": "corporationwiki-com",
-   "name": "CorporationWiki",
-   "optOutUrl": "https://www.corporationwiki.com/profiles/public",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://www.corporationwiki.com/"
   },
   {
    "category": "people_search",
@@ -1511,7 +1429,7 @@
    "email": "info@thedatatrust.com",
    "id": "thedatatrust-com",
    "name": "Data Trust",
-   "optOutUrl": "https://thedatatrust.com/do-not-sell-my-personal-information/",
+   "optOutUrl": "https://thedatatrust.com/your-privacy-choices/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -1612,7 +1530,7 @@
    "channel": "guided",
    "confidence": "listed",
    "id": "downingandlahey-com",
-   "name": "Downing &#038; Lahey Mortuaries &#038; Crematory",
+   "name": "Downing & Lahey Mortuaries & Crematory",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -1721,31 +1639,16 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "listed",
-   "email": "support@fastpeoplesearch.io",
-   "id": "fastpeoplesearch-io",
-   "name": "FastPeopleSearch.io",
-   "optOutUrl": "https://fastpeoplesearch.io/remove-my-info",
+   "email": "support@findaneighborhood.com",
+   "id": "findaneighborhood-com",
+   "name": "FindANeighborhood",
+   "optOutUrl": "https://www.findaneighborhood.com/opt-out",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://fastpeoplesearch.io/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "support@findpeoplefast.net",
-   "id": "findpeoplefast-net",
-   "name": "FindPeopleFast.net",
-   "optOutUrl": "https://findpeoplefast.net/company/remove-my-info",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://findpeoplefast.net/"
+   "website": "https://www.findaneighborhood.com/"
   },
   {
    "category": "people_search",
@@ -1878,21 +1781,6 @@
    ],
    "verification": "unknown",
    "website": "https://freebackgroundcheck.org/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "privacy@freebackgroundchecks.com",
-   "id": "freebackgroundchecks-com",
-   "name": "FreeBackgroundChecks.com",
-   "optOutUrl": "https://freebackgroundchecks.com/optout/",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://freebackgroundchecks.com/"
   },
   {
    "category": "people_search",
@@ -2031,21 +1919,6 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "listed",
-   "email": "privacy@governmentregistry.org",
-   "id": "governmentregistry-org",
-   "name": "GovernmentRegistry.org",
-   "optOutUrl": "https://www.governmentregistry.org/opt-out",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://www.governmentregistry.org/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
    "id": "govwarrantsearch-org",
    "name": "GOVWARRANTSEARCH.ORG",
    "optOutUrl": "https://infotracer.com/optout/",
@@ -2086,6 +1959,36 @@
   },
   {
    "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
+   "email": "privacy@courtrecords.us",
+   "id": "hawaiicourtrecords-us",
+   "name": "HawaiiCourtRecords.us",
+   "optOutUrl": "https://hawaiicourtrecords.us/optout/",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://hawaiicourtrecords.us/"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
+   "email": "legal@rvohealth.com",
+   "id": "healthgrades-com",
+   "name": "Healthgrades",
+   "optOutUrl": "https://privacyportal.onetrust.com/webform/b45407c6-ee79-4a08-912e-02ce898f9a14/4a6e3feb-6c38-43c7-83bb-72190fadd991",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://www.healthgrades.com/"
+  },
+  {
+   "category": "people_search",
    "channel": "email",
    "confidence": "listed",
    "email": "kundservice@hitta.se",
@@ -2112,21 +2015,6 @@
    ],
    "verification": "unknown",
    "website": "https://www.har.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "removals-hudwayglass@hudwayglass.com",
-   "id": "hudwayglass-com",
-   "name": "HudwayGlass",
-   "optOutUrl": "https://hudwayglass.com/page/privacy",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://hudwayglass.com/"
   },
   {
    "category": "people_search",
@@ -2247,6 +2135,20 @@
   },
   {
    "category": "people_search",
+   "channel": "email",
+   "confidence": "listed",
+   "email": "help@importkey.com",
+   "id": "importkey-com",
+   "name": "ImportKey",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://importkey.com/"
+  },
+  {
+   "category": "people_search",
    "channel": "web_form",
    "confidence": "listed",
    "email": "privacy@infotracer.com",
@@ -2277,11 +2179,11 @@
   },
   {
    "category": "people_search",
-   "channel": "email",
+   "channel": "web_form",
    "confidence": "listed",
-   "email": "mwahba@infobel.com",
    "id": "infobel-com",
    "name": "Infobel S.A.",
+   "optOutUrl": "https://dpo.infobel.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -2540,17 +2442,16 @@
   },
   {
    "category": "people_search",
-   "channel": "email",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "panchamithracreators@gmail.com",
-   "id": "locate-friend-com",
-   "name": "Locate-Friend",
+   "id": "localcrimenews-com",
+   "name": "Local Crime News",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://locate-friend.com/"
+   "website": "https://www.localcrimenews.com/"
   },
   {
    "category": "people_search",
@@ -2578,6 +2479,21 @@
    ],
    "verification": "unknown",
    "website": "https://locatepeople.org"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
+   "email": "support@lookups.io",
+   "id": "lookups-io",
+   "name": "Lookups.io",
+   "optOutUrl": "https://lookups.io/data-claim",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://lookups.io/"
   },
   {
    "category": "people_search",
@@ -2657,6 +2573,21 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "listed",
+   "email": "help@mapquest.com",
+   "id": "mapquest-com",
+   "name": "MapQuest",
+   "optOutUrl": "https://system1.com/terms/privacy-policy/privacy-inquiries",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://mapquest.com"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
    "email": "privacy@infotracer.com",
    "id": "marylandarrests-org",
    "name": "Maryland Arrests",
@@ -2725,6 +2656,20 @@
    ],
    "verification": "unknown",
    "website": "https://massachusettspeoplerecords.org/"
+  },
+  {
+   "category": "people_search",
+   "channel": "email",
+   "confidence": "listed",
+   "email": "mp-datarequests@playonsports.com",
+   "id": "maxpreps-com",
+   "name": "MaxPreps",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://www.maxpreps.com/"
   },
   {
    "category": "people_search",
@@ -3068,26 +3013,6 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "untested",
-   "email": "help@neighbor.report",
-   "flags": [
-    "captcha",
-    "search_from_ddg"
-   ],
-   "id": "neighbor-report",
-   "name": "Neighbor.Report",
-   "optOutUrl": "https://neighbor.report/remove",
-   "relistDays": 90,
-   "requiredFields": [
-    "email"
-   ],
-   "searchUrl": "https://neighbor.report/${firstName}-${lastName}/${state|stateFull|hyphenated}/${city|hyphenated}",
-   "verification": "none",
-   "website": "https://neighbor.report/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "untested",
    "email": "support@neighborwho.com",
    "flags": [
     "captcha",
@@ -3403,10 +3328,25 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "listed",
+   "email": "contact@nprofile.com",
+   "id": "npiprofile-com",
+   "name": "NPI Profile",
+   "optOutUrl": "https://npiprofile.com/opt-out",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://npiprofile.com/"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
    "email": "support@numberguru.com",
    "id": "numberguru-com",
    "name": "NumberGuru",
-   "optOutUrl": "https://www.numberguru.com/svc/optout/search/optouts/search_person_result",
+   "optOutUrl": "https://www.numberguru.com/svc/optout/search/optouts",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -3428,49 +3368,6 @@
    ],
    "verification": "unknown",
    "website": "https://www.numlookup.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "untested",
-   "email": "support@nuwber.com",
-   "flags": [
-    "search_from_ddg"
-   ],
-   "id": "nuwber-com",
-   "name": "Nuwber",
-   "optOutUrl": "https://nuwber.com/removal/link",
-   "relistDays": 90,
-   "requiredFields": [
-    "email",
-    "profile_url"
-   ],
-   "searchUrl": "https://nuwber.com/search?name=${firstName}%20${lastName}&location=${city}%2C%20${state}",
-   "verification": "email_link",
-   "website": "https://nuwber.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "untested",
-   "email": "support@officialusa.com",
-   "flags": [
-    "captcha",
-    "removal_via_parent",
-    "search_from_ddg"
-   ],
-   "id": "officialusa-com",
-   "name": "OfficialUSA",
-   "notes": "Opt-out is offered through Neighbor Report (neighbor.report). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
-   "optOutUrl": "https://neighbor.report/remove",
-   "owner": "Neighbor Report",
-   "relistDays": 90,
-   "requiredFields": [
-    "email"
-   ],
-   "searchUrl": "https://officialusa.com/names/${firstName}-${lastName}/",
-   "verification": "none",
-   "website": "https://www.officialusa.com"
   },
   {
    "category": "people_search",
@@ -3616,6 +3513,35 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "listed",
+   "email": "opengovca.com@gmail.com",
+   "id": "opengovwa-com",
+   "name": "OpenGovWA",
+   "optOutUrl": "https://opengovwa.com/contact",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://opengovwa.com/"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
+   "id": "opennpi-com",
+   "name": "OpenNPI",
+   "optOutUrl": "https://opennpi.com/contact",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://opennpi.com/"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
    "email": "info@openpeoplesearch.com",
    "id": "openpeoplesearch-com",
    "name": "OpenPeopleSearch",
@@ -3714,6 +3640,21 @@
   },
   {
    "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
+   "email": "nick@patronview.com",
+   "id": "patronview-com",
+   "name": "PatronView",
+   "optOutUrl": "https://patronview.com/removal",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://patronview.com/"
+  },
+  {
+   "category": "people_search",
    "channel": "guided",
    "confidence": "listed",
    "id": "peeplookup-com",
@@ -3784,9 +3725,8 @@
   },
   {
    "category": "people_search",
-   "channel": "email",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "support@peoplesearch.org",
    "id": "people-search-org",
    "name": "People-Search.org",
    "relistDays": 90,
@@ -4153,26 +4093,6 @@
   {
    "category": "people_search",
    "channel": "web_form",
-   "confidence": "untested",
-   "email": "support@phonebooks.com",
-   "flags": [
-    "search_from_ddg"
-   ],
-   "id": "phonebooks-com",
-   "name": "PhoneBooks.com",
-   "optOutUrl": "https://www.phonebooks.com/opt-out",
-   "relistDays": 90,
-   "requiredFields": [
-    "email",
-    "full_name"
-   ],
-   "searchUrl": "https://www.phonebooks.com/employee-results?name=${firstName}%20${lastName}&location=${city}%20${state|upcase}",
-   "verification": "email_link",
-   "website": "https://www.phonebooks.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
    "confidence": "listed",
    "email": "info@phonenumberinfo.us",
    "id": "phonenumberinfo-us",
@@ -4243,21 +4163,6 @@
   {
    "category": "people_search",
    "channel": "web_form",
-   "confidence": "listed",
-   "email": "support@privatenumberchecker.com",
-   "id": "privatenumberchecker-com",
-   "name": "PrivateNumberChecker.com",
-   "optOutUrl": "https://www.privatenumberchecker.com/removal-request/",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://www.privatenumberchecker.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
    "confidence": "untested",
    "email": "support@privaterecords.net",
    "flags": [
@@ -4300,6 +4205,20 @@
   },
   {
    "category": "people_search",
+   "channel": "email",
+   "confidence": "listed",
+   "email": "Info@processingbordeaux.org",
+   "id": "processingbordeaux-org",
+   "name": "ProcessingBordeaux",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://www.processingbordeaux.org/"
+  },
+  {
+   "category": "people_search",
    "channel": "guided",
    "confidence": "listed",
    "id": "profile-systems",
@@ -4317,7 +4236,7 @@
    "confidence": "listed",
    "email": "privacy@propertychecker.com",
    "id": "propertychecker-com",
-   "name": "PropertyChecker.com",
+   "name": "PROPERTYCHECKER",
    "optOutUrl": "https://propertychecker.com/optout",
    "relistDays": 90,
    "requiredFields": [
@@ -4440,21 +4359,6 @@
    ],
    "verification": "email_link",
    "website": "https://www.publicrecordreports.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "support@usa-official.com",
-   "id": "publicdatausa-com",
-   "name": "PublicDataUSA",
-   "optOutUrl": "https://publicdatausa.com/optout",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://publicdatausa.com/"
   },
   {
    "category": "people_search",
@@ -4625,31 +4529,6 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "untested",
-   "email": "clients@quickpeopletrace.com",
-   "flags": [
-    "removal_via_parent",
-    "search_from_ddg"
-   ],
-   "id": "quickpeopletrace-com",
-   "name": "Quick People Trace",
-   "notes": "Opt-out is offered through PeopleFinders (peoplefinders.com). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
-   "optOutUrl": "https://www.peoplefinders.com/opt-out",
-   "owner": "PeopleFinders",
-   "relistDays": 90,
-   "requiredFields": [
-    "birth_year",
-    "city_state",
-    "email",
-    "full_name"
-   ],
-   "searchUrl": "https://www.quickpeopletrace.com/search/?addresssearch=1&tabid=1&teaser-firstname=${firstName}&teaser-middlename=&teaser-lastname=${lastName}&teaser-city=${city}&teaser-state=${state|upcase}&teaser-submitted=Search",
-   "verification": "email_link",
-   "website": "https://www.quickpeopletrace.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "untested",
    "email": "support@quickpublicrecords.com",
    "flags": [
     "removal_via_parent"
@@ -4671,21 +4550,6 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "customer-service@radaris.com",
-   "id": "radaris-com",
-   "name": "Radaris",
-   "optOutUrl": "https://radaris.com/control-privacy",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://radaris.com/"
-  },
-  {
-   "category": "people_search",
    "channel": "email",
    "confidence": "listed",
    "email": "customer-service@radaris.com",
@@ -4697,36 +4561,6 @@
    ],
    "verification": "unknown",
    "website": "https://radaris.de/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "support@arrestfacts.com",
-   "id": "rain-street-org",
-   "name": "Rain Street",
-   "optOutUrl": "https://rain-street.org/page/contact",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://rain-street.org/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "support@realpeoplesearch.com",
-   "id": "realpeoplesearch-com",
-   "name": "RealPeopleSearch",
-   "optOutUrl": "https://realpeoplesearch.com/about/remove-my-info",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://realpeoplesearch.com/"
   },
   {
    "category": "people_search",
@@ -4799,21 +4633,6 @@
    ],
    "verification": "unknown",
    "website": "https://recordsquarry.com/public-records/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "removals-rehold@rehold.com",
-   "id": "rehold-com",
-   "name": "Rehold",
-   "optOutUrl": "https://rehold.com/control/privacy",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://rehold.com/"
   },
   {
    "category": "people_search",
@@ -4964,21 +4783,6 @@
    "searchUrl": "https://searchpeoplefree.com/find/${firstName|hyphenated}-${lastName|hyphenated}/${state|hyphenated}/${city|hyphenated}",
    "verification": "email_link",
    "website": "https://www.searchpeoplefree.com"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "support@searchpeoplefree.net",
-   "id": "searchpeoplefree-net",
-   "name": "SearchPeopleFree.net",
-   "optOutUrl": "https://searchpeoplefree.net/resource/remove-my-info",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://searchpeoplefree.net/"
   },
   {
    "category": "people_search",
@@ -5220,20 +5024,6 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "listed",
-   "id": "southcarolinapublicrecords-com",
-   "name": "SouthCarolinaPublicRecords.com",
-   "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://southcarolinapublicrecords.com"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
    "email": "privacy@courtrecords.us",
    "id": "southdakotacourtrecords-us",
    "name": "SouthDakotaCourtRecords.us",
@@ -5249,6 +5039,7 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "untested",
+   "email": "support@spydialer.com",
    "flags": [
     "captcha"
    ],
@@ -5316,7 +5107,7 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "untested",
-   "email": "support@staterecords.org",
+   "email": "privacy@staterecords.org",
    "flags": [
     "removal_via_parent"
    ],
@@ -5362,21 +5153,6 @@
    ],
    "verification": "unknown",
    "website": "https://www.sysoon.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "support@telephonedirectories.us",
-   "id": "telephonedirectories-us",
-   "name": "Telephone Directories",
-   "optOutUrl": "https://www.telephonedirectories.us/Edit_Records",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://www.telephonedirectories.us/"
   },
   {
    "category": "people_search",
@@ -5458,7 +5234,7 @@
    "email": "support@VerifyRecords.com",
    "id": "texaswarrantroundup-org",
    "name": "TexasWarrantRoundup.org",
-   "optOutUrl": "https://texaswarrantroundup.org/InfoPayOpt-OutNew.pdf",
+   "optOutUrl": "https://texaswarrantroundup.org/InfoPay%20Opt-Out%20New.pdf",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -5551,21 +5327,6 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "listed",
-   "email": "support@truepeoplesearch.net",
-   "id": "truepeoplesearch-net",
-   "name": "TruePeopleSearch.net",
-   "optOutUrl": "https://truepeoplesearch.net/remove-my-info",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://truepeoplesearch.net/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
    "email": "privacy@truthfinder.com",
    "id": "truthfinder-com",
    "name": "TruthFinder",
@@ -5628,6 +5389,21 @@
    ],
    "verification": "unknown",
    "website": "https://ufind.name/"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "listed",
+   "email": "contactemail@uloop.com",
+   "id": "uloop-com",
+   "name": "Uloop",
+   "optOutUrl": "https://www.uloop.com/contact.php",
+   "relistDays": 90,
+   "requiredFields": [
+    "full_name"
+   ],
+   "verification": "unknown",
+   "website": "https://www.uloop.com/"
   },
   {
    "category": "people_search",
@@ -5717,21 +5493,6 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
-   "confidence": "listed",
-   "email": "support@usa-official.com",
-   "id": "usa-official-com",
-   "name": "USA Public Data Search",
-   "optOutUrl": "https://usa-official.com/optout",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://usa-official.com/"
-  },
-  {
-   "category": "people_search",
    "channel": "guided",
    "confidence": "listed",
    "id": "usaphonesbook-com",
@@ -5742,31 +5503,6 @@
    ],
    "verification": "unknown",
    "website": "https://www.usaphonesbook.com/"
-  },
-  {
-   "category": "people_search",
-   "channel": "web_form",
-   "confidence": "untested",
-   "email": "research@usatrace.com",
-   "flags": [
-    "removal_via_parent",
-    "search_from_ddg"
-   ],
-   "id": "usatrace-com",
-   "name": "USATrace",
-   "notes": "Opt-out is offered through PeopleFinders (peoplefinders.com). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
-   "optOutUrl": "https://www.peoplefinders.com/opt-out",
-   "owner": "PeopleFinders",
-   "relistDays": 90,
-   "requiredFields": [
-    "birth_year",
-    "city_state",
-    "email",
-    "full_name"
-   ],
-   "searchUrl": "https://www.usatrace.com/people-search/${firstName|replaceWhitespace:_}-${lastName|replaceWhitespace:_}/${city|hyphenated}-${state|upcase}",
-   "verification": "email_link",
-   "website": "https://usatrace.com/"
   },
   {
    "category": "people_search",
@@ -6191,17 +5927,18 @@
   },
   {
    "category": "people_search",
-   "channel": "email",
+   "channel": "web_form",
    "confidence": "listed",
-   "email": "privacy.officerUS@hibu.com",
+   "email": "privacy.officer@hibu.com",
    "id": "yellowbook-com",
-   "name": "Yellowbook",
+   "name": "YellowBook",
+   "optOutUrl": "https://www.beenverified.com/app/optout/search",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://yellowbook.com"
+   "website": "https://www.yellowbook.com/"
   },
   {
    "category": "people_search",
@@ -6324,6 +6061,28 @@
    "searchUrl": "https://clubset.com/profile/search?fname=${firstName}&lname=${lastName}&state=${state|upcase}&city=${city|capitalize}&fage=${age|ageRange}",
    "verification": "email_link",
    "website": "https://clubset.com"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "untested",
+   "flags": [
+    "captcha",
+    "removal_via_parent",
+    "search_from_ddg"
+   ],
+   "id": "clustrmaps-com",
+   "name": "ClustrMaps",
+   "notes": "Opt-out is offered through Neighbor Report (neighbor.report). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
+   "optOutUrl": "https://neighbor.report/remove",
+   "owner": "Neighbor Report",
+   "relistDays": 90,
+   "requiredFields": [
+    "email"
+   ],
+   "searchUrl": "https://clustrmaps.com/persons/${firstName|hyphenated}-${lastName|hyphenated}/${state|stateFull|capitalize|hyphenated}/${city|hyphenated}",
+   "verification": "none",
+   "website": "https://clustrmaps.com"
   },
   {
    "category": "people_search",
@@ -6476,6 +6235,25 @@
    "channel": "web_form",
    "confidence": "untested",
    "flags": [
+    "captcha",
+    "search_from_ddg"
+   ],
+   "id": "neighbor-report",
+   "name": "Neighbor Report",
+   "optOutUrl": "https://neighbor.report/remove",
+   "relistDays": 90,
+   "requiredFields": [
+    "email"
+   ],
+   "searchUrl": "https://neighbor.report/${firstName}-${lastName}/${state|stateFull|hyphenated}/${city|hyphenated}",
+   "verification": "none",
+   "website": "https://neighbor.report"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "untested",
+   "flags": [
     "search_from_ddg"
    ],
    "id": "newenglandfacts-com",
@@ -6515,6 +6293,47 @@
    ],
    "verification": "email_link",
    "website": "https://nictusa.com"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "untested",
+   "flags": [
+    "search_from_ddg"
+   ],
+   "id": "nuwber-com",
+   "name": "Nuwber",
+   "optOutUrl": "https://nuwber.com/removal/link",
+   "relistDays": 90,
+   "requiredFields": [
+    "email",
+    "profile_url"
+   ],
+   "searchUrl": "https://nuwber.com/search?name=${firstName}%20${lastName}&location=${city}%2C%20${state}",
+   "verification": "email_link",
+   "website": "https://nuwber.com"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "untested",
+   "flags": [
+    "captcha",
+    "removal_via_parent",
+    "search_from_ddg"
+   ],
+   "id": "officialusa-com",
+   "name": "OfficialUSA",
+   "notes": "Opt-out is offered through Neighbor Report (neighbor.report). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
+   "optOutUrl": "https://neighbor.report/remove",
+   "owner": "Neighbor Report",
+   "relistDays": 90,
+   "requiredFields": [
+    "email"
+   ],
+   "searchUrl": "https://officialusa.com/names/${firstName}-${lastName}/",
+   "verification": "none",
+   "website": "https://officialusa.com"
   },
   {
    "category": "people_search",
@@ -6772,6 +6591,25 @@
    "channel": "web_form",
    "confidence": "untested",
    "flags": [
+    "search_from_ddg"
+   ],
+   "id": "phonebooks-com",
+   "name": "PhoneBooks",
+   "optOutUrl": "https://www.phonebooks.com/opt-out",
+   "relistDays": 90,
+   "requiredFields": [
+    "email",
+    "full_name"
+   ],
+   "searchUrl": "https://www.phonebooks.com/employee-results?name=${firstName}%20${lastName}&location=${city}%20${state|upcase}",
+   "verification": "email_link",
+   "website": "https://phonebooks.com"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "untested",
+   "flags": [
     "captcha",
     "removal_via_parent",
     "search_from_ddg"
@@ -6871,6 +6709,54 @@
    "searchUrl": "https://persontrust.com/ng/profile/search?fname=${firstName}&lname=${lastName}&state=${state}&city=${city}&fage=${age|ageRange}",
    "verification": "email_link",
    "website": "https://publicreports.com"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "untested",
+   "flags": [
+    "removal_via_parent",
+    "search_from_ddg"
+   ],
+   "id": "quickpeopletrace-com",
+   "name": "Quick People Trace",
+   "notes": "Opt-out is offered through PeopleFinders (peoplefinders.com). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
+   "optOutUrl": "https://www.peoplefinders.com/opt-out",
+   "owner": "PeopleFinders",
+   "relistDays": 90,
+   "requiredFields": [
+    "birth_year",
+    "city_state",
+    "email",
+    "full_name"
+   ],
+   "searchUrl": "https://www.quickpeopletrace.com/search/?addresssearch=1&tabid=1&teaser-firstname=${firstName}&teaser-middlename=&teaser-lastname=${lastName}&teaser-city=${city}&teaser-state=${state|upcase}&teaser-submitted=Search",
+   "verification": "email_link",
+   "website": "https://quickpeopletrace.com"
+  },
+  {
+   "category": "people_search",
+   "channel": "web_form",
+   "confidence": "untested",
+   "flags": [
+    "removal_via_parent",
+    "search_from_ddg"
+   ],
+   "id": "usatrace-com",
+   "name": "USA Trace",
+   "notes": "Opt-out is offered through PeopleFinders (peoplefinders.com). Whether that also removes the listing on this site is not verified yet: re-check this site after.",
+   "optOutUrl": "https://www.peoplefinders.com/opt-out",
+   "owner": "PeopleFinders",
+   "relistDays": 90,
+   "requiredFields": [
+    "birth_year",
+    "city_state",
+    "email",
+    "full_name"
+   ],
+   "searchUrl": "https://www.usatrace.com/people-search/${firstName|replaceWhitespace:_}-${lastName|replaceWhitespace:_}/${city|hyphenated}-${state|upcase}",
+   "verification": "email_link",
+   "website": "https://usatrace.com"
   },
   {
    "category": "people_search",
@@ -20492,5 +20378,5 @@
    "website": "https://zeotap.com"
   }
  ],
- "version": 20261207194008
+ "version": 20261221152904
 }
