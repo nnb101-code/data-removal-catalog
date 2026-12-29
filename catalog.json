@@ -68,12 +68,13 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "untested",
+   "email": "privacy@beenverified.com",
    "flags": [
     "one_optout_per_email"
    ],
    "id": "beenverified",
    "name": "BeenVerified",
-   "notes": "Separate opt-outs for people search and property search (https://www.beenverified.com/app/optout/address-search). One opt-out per email address; confirm by email link.",
+   "notes": "Separate opt-outs for people search and property search (https://www.beenverified.com/app/optout/address-search). One opt-out per email address; confirm by email link. When the form can't be done, or for more listings, the request goes to privacy@beenverified.com (the contact in the California Data Broker Registry, 2026).",
    "optOutUrl": "https://www.beenverified.com/app/optout/search",
    "owner": "BeenVerified",
    "priority": "crucial",
@@ -135,12 +136,14 @@
   },
   {
    "category": "people_search",
-   "channel": "email",
+   "channel": "guided",
    "confidence": "untested",
-   "email": "support@mailer.intelius.com",
+   "flags": [
+    "asks_birth_date"
+   ],
    "id": "intelius",
    "name": "Intelius",
-   "notes": "One suppression covers the PeopleConnect family of sites. May ask to confirm address, phone or past emails; send only what the site already shows.",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
    "optOutUrl": "https://suppression.peopleconnect.us/login",
    "owner": "PeopleConnect",
    "phone": "1-888-245-1655",
@@ -149,7 +152,7 @@
    "requiredFields": [
     "full_name",
     "email",
-    "address"
+    "birth_date"
    ],
    "sisterSites": [
     "Addresses.com",
@@ -238,13 +241,15 @@
    "category": "people_search",
    "channel": "web_form",
    "confidence": "untested",
+   "email": "privacy@spokeo.com",
    "flags": [
+    "one_optout_per_listing",
     "paid_access",
     "search_from_ddg"
    ],
    "id": "spokeo",
    "name": "Spokeo",
-   "notes": "Enter the profile URL and an email in the 'opt out your information' section, then confirm by email link. Paid views may keep data after removal.",
+   "notes": "Enter the profile URL and an email in the 'opt out your information' section, then confirm by email link. Each listing has its own URL and must be opted out separately (Spokeo's opt-out page). When the form can't be done, the request goes to privacy@spokeo.com, the address on that page. Paid views may keep data after removal.",
    "optOutUrl": "https://www.spokeo.com/optout",
    "priority": "crucial",
    "relistDays": 90,
@@ -435,17 +440,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "priorityoptout@intelius.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "addresses-com",
    "name": "Addresses.com",
-   "optOutUrl": "https://www.intelius.com/privacy-center",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.addresses.com/"
   },
   {
@@ -824,16 +834,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "backgroundhawk-com",
    "name": "Background Hawk",
-   "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://backgroundhawk.com/"
   },
   {
@@ -1311,12 +1327,17 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "email",
    "confidence": "listed",
    "email": "feedback@criminal.com",
+   "flags": [
+    "removal_via_parent"
+   ],
    "id": "criminal-com",
    "name": "Criminal.com",
-   "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -1326,12 +1347,17 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "email",
    "confidence": "listed",
    "email": "support@criminaldatacheck.com",
+   "flags": [
+    "removal_via_parent"
+   ],
    "id": "criminaldatacheck-com",
    "name": "CriminalDataCheck",
-   "optOutUrl": "https://www.intelius.com/privacy-center",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -1354,17 +1380,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "support@mailer.intelius.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "criminalrecords-com",
    "name": "CriminalRecords.com",
-   "optOutUrl": "https://www.intelius.com/privacy-center",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.criminalrecords.com/"
   },
   {
@@ -1555,17 +1586,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "priorityoptout@intelius.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "easybackgroundchecks-com",
    "name": "EasyBackgroundChecks",
-   "optOutUrl": "https://www.intelius.com/suppression-center/",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://easybackgroundchecks.com/"
   },
   {
@@ -2249,32 +2285,42 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "privacy@InstantCheckmate.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "instantcheckmate-com",
    "name": "InstantCheckmate",
-   "optOutUrl": "https://www.instantcheckmate.com/privacy-center",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.instantcheckmate.com/"
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "privacy@truthfinder.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "instantcheckspy-com",
    "name": "InstantCheckSpy",
-   "optOutUrl": "https://www.truthfinder.com/privacy-center",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://instantcheckspy.com"
   },
   {
@@ -3282,16 +3328,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "northcarolinapublicrecords-org",
    "name": "NorthCarolinaPublicRecords.org",
-   "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://northcarolinapublicrecords.org"
   },
   {
@@ -3484,16 +3536,22 @@
   },
   {
    "category": "people_search",
-   "channel": "email",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "privacy@peopleconnect.us",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "onlinesearches-com",
    "name": "OnlineSearches.com",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://onlinesearches.com"
   },
   {
@@ -3753,17 +3811,21 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "privacy@peopleconnect.us",
+   "flags": [
+    "asks_birth_date"
+   ],
    "id": "peopleconnect-us",
    "name": "PeopleConnect, Inc.",
-   "optOutUrl": "https://peopleconnect.us/california-privacy-rights-disclosure",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://peopleconnect.us/"
   },
   {
@@ -3781,31 +3843,42 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "peoplefind-com",
    "name": "PeopleFind.com",
-   "optOutUrl": "https://www.intelius.com/privacy-center",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.peoplefind.com/"
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "support@mailer.intelius.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "peoplefinder-com",
    "name": "PeopleFinder",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
    "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.peoplefinder.com/"
   },
   {
@@ -4326,12 +4399,17 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "email",
    "confidence": "listed",
    "email": "netadmin@publiclibraries.com",
+   "flags": [
+    "removal_via_parent"
+   ],
    "id": "publiclibraries-com",
    "name": "Public Libraries",
-   "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -4376,17 +4454,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "support@mailer.intelius.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "publicrecords-com",
    "name": "PublicRecords.com",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
    "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://publicrecords.com/"
   },
   {
@@ -4607,31 +4690,42 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "recordspage-org",
    "name": "RecordsPage",
-   "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://recordspage.org/"
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "help@truthfinder.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "recordsquarry-com",
    "name": "RecordsQuarry",
-   "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://recordsquarry.com/public-records/"
   },
   {
@@ -4903,17 +4997,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "rivacy@truthfinder.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "sheriffsdepartment-net",
    "name": "SheriffsDepartment.net",
-   "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://sheriffsdepartment.net"
   },
   {
@@ -4947,17 +5046,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "support@mailer.intelius.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "snoopstation-com",
    "name": "Snoopstation",
-   "optOutUrl": "https://www.intelius.com/privacy-center",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://snoopstation.com/"
   },
   {
@@ -5325,17 +5429,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "privacy@truthfinder.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "truthfinder-com",
    "name": "TruthFinder",
-   "optOutUrl": "https://www.truthfinder.com/privacy-center",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.truthfinder.com/"
   },
   {
@@ -5942,17 +6051,22 @@
   },
   {
    "category": "people_search",
-   "channel": "web_form",
+   "channel": "guided",
    "confidence": "listed",
-   "email": "priorityoptout@intelius.com",
+   "flags": [
+    "asks_birth_date",
+    "removal_via_parent"
+   ],
    "id": "zabasearch-com",
    "name": "ZabaSearch",
-   "optOutUrl": "https://suppression.peopleconnect.us/",
+   "notes": "Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': PeopleConnect says deletion also removes your suppression and does not hide you. Keep the suppression on file and re-check that it still says suppressed.",
+   "optOutUrl": "https://suppression.peopleconnect.us/login",
+   "owner": "PeopleConnect",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
-   "verification": "unknown",
+   "verification": "email_link",
    "website": "https://www.zabasearch.com/"
   },
   {
@@ -20342,5 +20456,5 @@
    "website": "https://zeotap.com"
   }
  ],
- "version": 20261229030452
+ "version": 20261229213927
 }
