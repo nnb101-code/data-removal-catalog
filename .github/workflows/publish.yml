@@ -15,9 +15,9 @@ name: Publish catalog
 on:
   push:
     branches: [main]
-    paths: ["sources/**", "tools/**", ".github/workflows/publish.yml"]
+    paths: ["sources/**", "tools/**", "tests/**", ".github/workflows/publish.yml"]
   pull_request:
-    paths: ["sources/**", "tools/**", ".github/workflows/publish.yml"]
+    paths: ["sources/**", "tools/**", "tests/**", ".github/workflows/publish.yml"]
   schedule:
     - cron: "17 6 * * 1" # Mondays 06:17 UTC
   workflow_dispatch:
@@ -49,6 +49,9 @@ jobs:
 
       - name: Install the build libraries (exact versions, checked hashes)
         run: pip install --quiet --require-hashes -r tools/requirements-build.txt
+
+      - name: Check the build rules (no network, no secrets)
+        run: python3 -m unittest discover -s tests
 
       - name: Fetch the Optery directory
         run: git clone --depth 1 https://github.com/optery/optery-data-brokers-directory /tmp/optery

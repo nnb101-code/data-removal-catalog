@@ -35,7 +35,8 @@ FIELDS = {"full_name", "email", "phone", "address", "city_state", "birth_date", 
 # "unknown": nobody has looked yet. Never shown as "no verification needed".
 VERIFICATIONS = {"none", "unknown", "email_link", "phone_code", "phone_call", "id_document"}
 FLAGS = {"asks_birth_date", "captcha", "may_ask_id", "may_require_phone_call", "needs_account", "one_optout_per_email",
-         "paid_access", "phone_code", "removal_via_parent", "search_from_ddg", "ca_registry", "state_registry"}
+         "paid_access", "phone_code", "removal_via_parent", "search_from_ddg", "ca_registry", "state_registry",
+         "one_optout_per_listing"}
 # Variables and modifiers a search-address template may use (same syntax as DuckDuckGo's definitions).
 SEARCH_VARS = {"firstName", "lastName", "middleName", "city", "state", "age"}
 SEARCH_MODS = {"hyphenated", "upcase", "downcase", "capitalize", "stateFull", "ageRange", "defaultIfEmpty", "replaceWhitespace"}
@@ -158,6 +159,55 @@ def check_source(s):
                 fail(f"{s['id']}: searchUrl uses unknown modifier {m}")
         if "ageRange" in mods and not s.get("searchAgeRanges"):
             fail(f"{s['id']}: ageRange without searchAgeRanges")
+
+
+# PeopleConnect (Intelius, TruthFinder, Instant Checkmate, US Search, ZabaSearch and their front-end sites)
+# hides people through its Suppression Center, not through deletion. Its privacy center says that deleting
+# your user data also deletes your suppressions and does not stop the sites from showing you (quoted by
+# Mozilla Monitor's Intelius guide and by the Unbroker skill's field notes, 2026). So the app must never
+# send a deletion email to a PeopleConnect address: such sources lose that address and point to the
+# Suppression Center, where a person does the guided suppression (it asks for the date of birth).
+PEOPLECONNECT_HOSTS = ("peopleconnect.us", "intelius.com", "truthfinder.com", "instantcheckmate.com")
+PEOPLECONNECT_PORTAL = "https://suppression.peopleconnect.us/login"
+PEOPLECONNECT_NOTE = ("Removal is the PeopleConnect Suppression Center (one suppression covers Intelius, TruthFinder, "
+                      "Instant Checkmate, US Search, ZabaSearch and related sites). It asks for an email, then your date "
+                      "of birth and name, then you pick your record and suppress it. Do not use 'Delete my user data': "
+                      "PeopleConnect says deletion also removes your suppression and does not hide you. Keep the "
+                      "suppression on file and re-check that it still says suppressed.")
+
+
+def peopleconnect_host(value):
+    """True for an address or email on a PeopleConnect domain (or one of its subdomains)."""
+    v = text(value).lower()
+    host = v.rsplit("@", 1)[1] if "@" in v and "://" not in v else domain(v)
+    return any(host == h or host.endswith("." + h) for h in PEOPLECONNECT_HOSTS)
+
+
+def apply_peopleconnect(s):
+    """Points a PeopleConnect-family source to the Suppression Center and drops PeopleConnect deletion emails.
+    Returns True when the source changed. A site's own non-PeopleConnect email is kept."""
+    by_email = peopleconnect_host(s.get("email"))
+    by_page = peopleconnect_host(s.get("optOutUrl")) or peopleconnect_host(s.get("website"))
+    if not (by_email or by_page):
+        return False
+    if by_email:
+        s.pop("email", None)
+    s["optOutUrl"] = PEOPLECONNECT_PORTAL
+    s["owner"] = "PeopleConnect"
+    if domain(s["website"]) not in ("intelius.com", "peopleconnect.us"):
+        s["flags"] = sorted(set(s.get("flags", [])) | {"removal_via_parent"})
+    if s.get("email"):
+        # The site's own (non-PeopleConnect) address stays for a general request; the notes name the
+        # Suppression Center as the step that actually hides the person.
+        s["channel"] = "email"
+    else:
+        # "guided": the app never fills the Suppression Center by itself (its first page has a consent box
+        # that is the person's to tick); a person finishes it from Needs you.
+        s["channel"] = "guided"
+        s["verification"] = "email_link"
+        s["flags"] = sorted(set(s.get("flags", [])) | {"asks_birth_date"})
+    s["notes"] = PEOPLECONNECT_NOTE
+    return True
 
 
 def from_optery(entry):
@@ -416,6 +466,13 @@ def main():
         sources.append(s)
         st_added += 1
 
+    # PeopleConnect family: suppression, never a deletion email (see apply_peopleconnect).
+    pc_changed = 0
+    for x in sources:
+        if apply_peopleconnect(x):
+            check_source(x)
+            pc_changed += 1
+
     # Corrections found by testing on a real phone win over every other input.
     try:
         overrides = json.load(open("sources/overrides.json", encoding="utf-8"))
@@ -465,7 +522,7 @@ def main():
     prepared = sum(1 for x in sources if x["confidence"] in ("untested", "tested"))
     searchable = sum(1 for x in sources if "${" in x.get("searchUrl", ""))
     print(f"catalog v{a.version}: {len(curated)} curated + {added} from Optery + {ddg_added} from DuckDuckGo + {ca_added} from the California registry + {st_added} from the TX/VT/OR registries = {len(sources)} sources; "
-          f"{prepared} prepared, {searchable} with a direct search address; {len(laws)} law profiles")
+          f"{prepared} prepared, {searchable} with a direct search address; {len(laws)} law profiles; {pc_changed} PeopleConnect-family sources set to the Suppression Center")
 
 
 if __name__ == "__main__":
