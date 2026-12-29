@@ -1,35 +1,54 @@
 # Rebuilds and signs catalog.json when the curated sources or the law profiles change,
-# and once a week to pick up changes in the Optery directory. Commits only when content changed.
+# and once a week to pick up changes in the Optery directory. Commits only when content changed,
+# or when catalog.json.sig is missing or doesn't verify.
+#
+# Two jobs, so the signing key never sits where outside data is read:
+#   build  downloads the outside data, builds catalog.json and compares it with the published one.
+#          No secrets, read-only access. On a pull request it only builds (proves the build works).
+#   sign   a fresh machine with only the signing library: signs the built file and commits it.
+#          The key is given to the one step that signs, nothing else.
+# Actions are pinned to commit hashes and Python packages to exact versions with file hashes, so a
+# changed release can't run code here unnoticed. To update an action, replace the hash with the new
+# release's commit (shown on its GitHub release page) and the version in the comment.
 name: Publish catalog
 
 on:
   push:
     branches: [main]
     paths: ["sources/**", "tools/**", ".github/workflows/publish.yml"]
+  pull_request:
+    paths: ["sources/**", "tools/**", ".github/workflows/publish.yml"]
   schedule:
     - cron: "17 6 * * 1" # Mondays 06:17 UTC
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: publish-catalog
+  # Pull request builds never wait for (or hold up) a real publish.
+  group: publish-catalog-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.compare.outputs.publish }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
 
-      - name: Install signing library
-        run: pip install --quiet "cryptography>=43" "openpyxl>=3.1"
+      - name: Install the build libraries (exact versions, checked hashes)
+        run: pip install --quiet --require-hashes -r tools/requirements-build.txt
 
       - name: Fetch the Optery directory
         run: git clone --depth 1 https://github.com/optery/optery-data-brokers-directory /tmp/optery
@@ -55,23 +74,86 @@ jobs:
           curl -fsSL --max-time 90 -o /tmp/states.xlsx "https://privacyrights.org/sites/default/files/2025-05/Data_Broker_Full_Registry_2025.xlsx.xlsx"
           python3 tools/import_state_registries.py /tmp/states.xlsx
 
-      - name: Build, compare, sign
-        env:
-          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+      - name: Build and compare
+        id: compare
         run: |
           set -e
           python3 tools/build_catalog.py --optery /tmp/optery/data/data-brokers.json --ddg /tmp/ddg/pir/pir-impl/src/main/assets/brokers --out /tmp/new.json --version 0
-          # Same content as the published catalog (ignoring the version number)? Then publish nothing.
-          if [ -f catalog.json ] && python3 -c '
+          # Same content as the published catalog (ignoring the version number), and a valid signature?
+          # Then publish nothing. A missing, broken or unreadable catalog.json counts as changed.
+          if python3 -c '
           import json, sys
-          old = json.load(open("catalog.json")); new = json.load(open("/tmp/new.json"))
-          old["version"] = new["version"] = 0
+          try:
+              old = json.load(open("catalog.json"))
+              old["version"] = 0
+          except (OSError, ValueError, TypeError):
+              sys.exit(1)
+          new = json.load(open("/tmp/new.json"))
+          new["version"] = 0
           sys.exit(0 if old == new else 1)'; then
-            echo "::notice title=catalog::No content change — nothing to publish."
-            exit 0
+            if python3 tools/sign_catalog.py --verify catalog.json; then
+              echo "::notice title=catalog::No content change and the signature is valid — nothing to publish."
+              echo "publish=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::warning title=catalog::catalog.json.sig is missing or not valid — publishing again with a new version."
           fi
           python3 tools/build_catalog.py --optery /tmp/optery/data/data-brokers.json --ddg /tmp/ddg/pir/pir-impl/src/main/assets/brokers --out catalog.json
-          python3 tools/sign_catalog.py catalog.json
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+      - name: Hand the built files to the signing job
+        if: steps.compare.outputs.publish == 'true' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: catalog
+          path: |
+            catalog.json
+            sources/ca-registry.json
+            sources/state-registries.json
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    needs: build
+    if: needs.build.outputs.publish == 'true' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the signing library (exact versions, checked hashes)
+        run: pip install --quiet --require-hashes -r tools/requirements-sign.txt
+
+      - name: Take the built files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: catalog
+          path: /tmp/built
+
+      - name: Put the built files in place
+        run: |
+          set -e
+          cp /tmp/built/catalog.json catalog.json
+          cp /tmp/built/sources/ca-registry.json sources/ca-registry.json
+          cp /tmp/built/sources/state-registries.json sources/state-registries.json
+
+      # The only step that gets the key. tools/sign_catalog.py refuses a file that isn't a readable catalog
+      # and any key other than the one the app trusts.
+      - name: Sign
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: python3 tools/sign_catalog.py catalog.json
+
+      - name: Commit and publish
+        run: |
+          set -e
+          python3 tools/sign_catalog.py --verify catalog.json
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
           git add catalog.json catalog.json.sig sources/ca-registry.json sources/state-registries.json

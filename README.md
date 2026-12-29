@@ -13,8 +13,9 @@ The list of people-search sites and data brokers, and the law profiles, used by 
 | `sources/state-registries.json` | Brokers registered in Texas, Vermont or Oregon (merged by Privacy Rights Clearinghouse, public data): name, website, contact email, states. Each one no other list has gets the deletion email |
 | `tools/import_state_registries.py` | Turns that merged file (xlsx) into the file above; refreshed weekly |
 | `tools/build_catalog.py` | Builds `catalog.json` from the two files above plus the Optery directory and DuckDuckGo's broker definitions |
-| `tools/sign_catalog.py` | Signs `catalog.json` with the `CATALOG_SIGNING_KEY` secret |
-| `.github/workflows/publish.yml` | Rebuilds and signs on every change and weekly |
+| `tools/sign_catalog.py` | Signs `catalog.json` with the `CATALOG_SIGNING_KEY` secret; `--verify` checks the published signature without any secret |
+| `tools/requirements-build.txt`, `tools/requirements-sign.txt` | Exact Python package versions with file hashes for the two jobs below |
+| `.github/workflows/publish.yml` | Rebuilds and signs on every change and weekly, and again when the signature is missing or broken. A build job reads the outside data with no secrets; a separate sign job gets the key in one step only. On a pull request it only builds |
 
 Confidence levels: `tested` (flow checked against the live site, with date) · `untested` (prepared by hand, not yet checked live) · `listed` (imported, nothing is sent automatically) · `defunct`.
 
@@ -35,8 +36,9 @@ Confidence levels: `tested` (flow checked against the live site, with date) · `
 | `sources/state-registries.json` | ברוקרים הרשומים בטקסס, ורמונט או אורגון (מאוחד על ידי Privacy Rights Clearinghouse, מידע ציבורי): שם, אתר, אימייל ליצירת קשר, מדינות. כל אחד שאין ברשימה אחרת מקבל את אימייל המחיקה |
 | `tools/import_state_registries.py` | ממיר את הקובץ המאוחד (xlsx) לקובץ למעלה; מתעדכן כל שבוע |
 | `tools/build_catalog.py` | בונה את `catalog.json` משני הקבצים למעלה מהמאגר של Optery ומהגדרות הברוקרים של DuckDuckGo |
-| `tools/sign_catalog.py` | חותם על `catalog.json` עם הסוד `CATALOG_SIGNING_KEY` |
-| `.github/workflows/publish.yml` | בונה וחותם מחדש בכל שינוי ופעם בשבוע |
+| `tools/sign_catalog.py` | חותם על `catalog.json` עם הסוד `CATALOG_SIGNING_KEY`; `--verify` בודק את החתימה המפורסמת בלי שום סוד |
+| `tools/requirements-build.txt`, `tools/requirements-sign.txt` | גרסאות מדויקות של חבילות Python עם בדיקת קבצים, לשתי העבודות שלמטה |
+| `.github/workflows/publish.yml` | בונה וחותם מחדש בכל שינוי ופעם בשבוע, וגם כשהחתימה חסרה או פגומה. עבודת בנייה קוראת את המידע מבחוץ בלי סודות; עבודת חתימה נפרדת מקבלת את המפתח רק בשלב אחד. ב־PR היא רק בונה |
 
 רמות ביטחון: `tested` (התהליך נבדק מול האתר החי, עם תאריך) · `untested` (הוכן ידנית, עוד לא נבדק חי) · `listed` (יובא, שום דבר לא נשלח אוטומטית) · `defunct` (לא פעיל).
 

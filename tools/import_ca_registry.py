@@ -15,6 +15,7 @@ The output is sorted and stable, so it only changes when the registry does.
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 from urllib.parse import urlparse
@@ -28,11 +29,44 @@ COL_RIGHTS = "Data broker's primary website that contains details on how consume
 EMPTY = {"", "n/a", "na", "none", "not applicable", "-"}
 
 
+# A real host name: letters, digits and hyphens in dot-separated labels, with a letter in the last one.
+HOST = re.compile(r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]*[a-z][a-z0-9-]*$")
+
+
+def first_value(text):
+    """The first of several values in one cell. The registry often lists them as "a.com; b.com" or "a.com,"."""
+    for part in re.split(r"[\s;]+", (text or "").strip()):
+        part = part.strip(",.")
+        if part:
+            return part
+    return ""
+
+
 def domain(url):
-    url = (url or "").strip().split()[0] if (url or "").strip() else ""
-    host = urlparse(url if "://" in url else "https://" + url).netloc.lower()
-    host = host.split(":")[0]
-    return host[4:] if host.startswith("www.") else host
+    """The site's host name without "www.", or "" when the value is not a real host name."""
+    url = first_value(url).split(",")[0]
+    if not url:
+        return ""
+    try:
+        host = urlparse(url if "://" in url else "https://" + url).netloc.lower()
+    except ValueError:  # for example a broken "[...]" address
+        return ""
+    host = host.split("@")[-1].split(":")[0].strip(".")
+    host = host[4:] if host.startswith("www.") else host
+    return host if HOST.fullmatch(host) else ""
+
+
+def https_page(text):
+    """The first address in the cell as an https address, or None when it has no real host name."""
+    url = first_value(text)
+    if not url:
+        return None
+    # Only the scheme at the start changes: an "http://" later in the address (a query value) stays as it is.
+    if re.match(r"^https?://", url, re.IGNORECASE):
+        url = re.sub(r"^https?://", "https://", url, flags=re.IGNORECASE)
+    else:
+        url = "https://" + url
+    return url if domain(url) else None
 
 
 def first_email(text):
@@ -54,7 +88,7 @@ def convert(rows):
         name, dba = clean(r.get(COL_NAME)), clean(r.get(COL_DBA))
         dom = domain(r.get(COL_SITE))
         email = first_email(r.get(COL_EMAIL))
-        if not name or not email or not dom or "." not in dom:
+        if not name or not email or not dom:
             continue
         if dom in seen:
             continue
@@ -62,14 +96,9 @@ def convert(rows):
         # A short trade name reads better first; a long list of trade names would flood the screen.
         show = f"{dba} ({name})" if dba and dba.lower() != name.lower() and len(dba) <= 40 else name
         entry = {"name": show[:120], "domain": dom, "email": email}
-        rights = clean(r.get(COL_RIGHTS))
+        rights = https_page(clean(r.get(COL_RIGHTS)))
         if rights:
-            rights = rights.split()[0]
-            if not rights.startswith("http"):
-                rights = "https://" + rights
-            rights = rights.replace("http://", "https://")
-            if domain(rights):
-                entry["privacyPage"] = rights
+            entry["privacyPage"] = rights
         out.append(entry)
     return sorted(out, key=lambda e: e["domain"])
 
@@ -90,9 +119,12 @@ def main():
         print(f"ERROR: only {len(brokers)} brokers read; nothing written", file=sys.stderr)
         sys.exit(1)
     doc = {"source": "California Data Broker Registry (CalPrivacy) — https://cppa.ca.gov/data_broker_registry/", "brokers": brokers}
-    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+    # Written next to the old file first and then swapped in, so a crash never leaves half a file.
+    tmp = a.out + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
+    os.replace(tmp, a.out)
     print(f"{len(brokers)} registered brokers with a contact email written to {a.out}")
 
 

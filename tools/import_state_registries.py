@@ -23,6 +23,7 @@ The output is sorted and stable, so it only changes when the input does.
 import argparse
 import collections
 import json
+import os
 import re
 import sys
 from urllib.parse import urlparse
@@ -34,11 +35,31 @@ FREE_MAIL = {"gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "aol.com", 
 NEEDED = ("GroupUUID_Combined", "Name", "RegistrySource", "WebsiteURL", "OptOutURL", "Email")
 
 
+# A real host name: letters, digits and hyphens in dot-separated labels, with a letter in the last one.
+HOST = re.compile(r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]*[a-z][a-z0-9-]*$")
+
+
+def first_value(text):
+    """The first of several values in one cell ("a.com; b.com", "a.com,")."""
+    for part in re.split(r"[\s;]+", str(text or "").strip()):
+        part = part.strip(",.")
+        if part:
+            return part
+    return ""
+
+
 def domain(url):
-    url = str(url or "").strip()
-    url = url.split()[0] if url else ""
-    host = urlparse(url if "://" in url else "https://" + url).netloc.lower().split(":")[0].strip(".")
-    return host[4:] if host.startswith("www.") else host
+    """The site's host name without "www.", or "" when the value is not a real host name."""
+    url = first_value(url).split(",")[0]
+    if not url:
+        return ""
+    try:
+        host = urlparse(url if "://" in url else "https://" + url).netloc.lower()
+    except ValueError:  # for example a broken "[...]" address
+        return ""
+    host = host.split("@")[-1].split(":")[0].strip(".")
+    host = host[4:] if host.startswith("www.") else host
+    return host if HOST.fullmatch(host) else ""
 
 
 def emails(text):
@@ -56,13 +77,15 @@ def clean(text):
 
 
 def https_page(url):
-    url = clean(url).split(" ")[0] if clean(url) else ""
+    url = first_value(clean(url))
     if not url:
         return None
-    if not url.startswith("http"):
+    # Only the scheme at the start changes: an "http://" later in the address (a query value) stays as it is.
+    if re.match(r"^https?://", url, re.IGNORECASE):
+        url = re.sub(r"^https?://", "https://", url, flags=re.IGNORECASE)
+    else:
         url = "https://" + url
-    url = url.replace("http://", "https://", 1)
-    return url if "." in domain(url) else None
+    return url if domain(url) else None
 
 
 def convert(rows):
@@ -91,7 +114,9 @@ def convert(rows):
             mail_dom = email.split("@", 1)[1]
             if mail_dom in FREE_MAIL:
                 continue
-            dom = mail_dom[4:] if mail_dom.startswith("www.") else mail_dom
+            dom = domain(mail_dom)
+            if not dom:
+                continue
         names = collections.Counter(clean(r.get("Name")) for r in rs if clean(r.get("Name")))
         name = sorted(names.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if names else dom
         entry = {"name": name[:120], "domain": dom, "email": email, "states": states}
@@ -137,9 +162,12 @@ def main():
     doc = {"source": "Texas, Vermont and Oregon data broker registries, merged by Privacy Rights Clearinghouse "
                      "(CC BY-NC-SA 4.0) — https://privacyrights.org/resources-tools/reports/why-are-hundreds-data-brokers-not-registering-states",
            "brokers": brokers}
-    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+    # Written next to the old file first and then swapped in, so a crash never leaves half a file.
+    tmp = a.out + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
+    os.replace(tmp, a.out)
     per = collections.Counter(s for b in brokers for s in b["states"])
     print(f"{len(brokers)} brokers registered in TX/VT/OR with a contact email written to {a.out} "
           f"(TX {per['TX']}, VT {per['VT']}, OR {per['OR']})")
