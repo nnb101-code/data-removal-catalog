@@ -4013,7 +4013,7 @@
     "email"
    ],
    "searchUrl": "https://www.peoplewhiz.com/optout/email/${firstName|downcase}/~/${lastName|downcase}/${city|downcase}/${state|upcase}/~",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://www.peoplewhiz.com/"
   },
   {
@@ -4035,7 +4035,7 @@
     "email"
    ],
    "searchUrl": "https://www.peoplewhizr.com/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://www.peoplewhizr.com/"
   },
   {
@@ -6373,7 +6373,7 @@
     "email"
    ],
    "searchUrl": "https://www.people-wizard.com/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://people-wizard.com"
   },
   {
@@ -6394,7 +6394,7 @@
     "email"
    ],
    "searchUrl": "https://www.peopleswhizr.com/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peopleswhizr.com"
   },
   {
@@ -6415,7 +6415,7 @@
     "email"
    ],
    "searchUrl": "https://www.peopleswiz.com/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peopleswiz.com"
   },
   {
@@ -6436,7 +6436,7 @@
     "email"
    ],
    "searchUrl": "https://www.peopleswizard.com/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peopleswizard.com"
   },
   {
@@ -6457,7 +6457,7 @@
     "email"
    ],
    "searchUrl": "https://www.peoplewhiz.net/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peoplewhiz.net"
   },
   {
@@ -6478,7 +6478,7 @@
     "email"
    ],
    "searchUrl": "https://www.peoplewhized.com/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peoplewhized.com"
   },
   {
@@ -6499,7 +6499,7 @@
     "email"
    ],
    "searchUrl": "https://www.peoplewhized.net/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peoplewhized.net"
   },
   {
@@ -6520,7 +6520,7 @@
     "email"
    ],
    "searchUrl": "https://www.peoplewhizr.net/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peoplewhizr.net"
   },
   {
@@ -6541,7 +6541,7 @@
     "email"
    ],
    "searchUrl": "https://www.peoplewiz.com/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peoplewiz.com"
   },
   {
@@ -6562,7 +6562,7 @@
     "email"
    ],
    "searchUrl": "https://www.peoplewizard.net/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peoplewizard.net"
   },
   {
@@ -6583,7 +6583,7 @@
     "email"
    ],
    "searchUrl": "https://www.peoplewizr.com/flow/results/${firstName}/${middleName|defaultIfEmpty:~}/${lastName}/${city}/${state}/${age}",
-   "verification": "none",
+   "verification": "email_link",
    "website": "https://peoplewizr.com"
   },
   {
@@ -7013,7 +7013,7 @@
    ],
    "id": "5x5data-com",
    "name": "5x5 US, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacy.5x5data.com/5x5/opt-out;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacy.5x5data.com/5x5/opt-out",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -7031,7 +7031,7 @@
    ],
    "id": "6sense-com",
    "name": "6sense Insights, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://6sense.com/privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://6sense.com/privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -7049,7 +7049,7 @@
    ],
    "id": "abovedata-io",
    "name": "Above Data (Above Data, Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.abovedata.io/opt-out/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.abovedata.io/opt-out/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -7067,13 +7067,13 @@
    ],
    "id": "account-monocl-com",
    "name": "Definitive Healthcare (Monocl AB)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://account.monocl.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://account.monocl.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://account.monocl.com;"
+   "website": "https://account.monocl.com"
   },
   {
    "category": "other",
@@ -7091,7 +7091,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://acculeads.com;"
+   "website": "https://acculeads.com"
   },
   {
    "category": "other",
@@ -7337,13 +7337,13 @@
    ],
    "id": "agedleadstore-com",
    "name": "agedleadstore.com (NEXT WAVE MARKETING STRATEGIES, INC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://agedleadstore.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://agedleadstore.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://agedleadstore.com;"
+   "website": "https://agedleadstore.com"
   },
   {
    "category": "other",
@@ -7373,7 +7373,7 @@
    ],
    "id": "agile-ed-com",
    "name": "Agile Education Marketing, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://agile-ed.com/california-privacy-rights/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://agile-ed.com/california-privacy-rights/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -7505,7 +7505,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://allwebleads.com;"
+   "website": "https://allwebleads.com"
   },
   {
    "category": "other",
@@ -7541,7 +7541,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://alpinedigitalgroup.com;"
+   "website": "https://alpinedigitalgroup.com"
   },
   {
    "category": "other",
@@ -7589,7 +7589,7 @@
    ],
    "id": "amplemarket-com",
    "name": "Amplemarket (Tagis Inc)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://portal.usepylon.com/amplemarket/forms/privacy-request-form;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://portal.usepylon.com/amplemarket/forms/privacy-request-form",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -7649,7 +7649,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://aniline.ai;"
+   "website": "https://aniline.ai"
   },
   {
    "category": "other",
@@ -7661,7 +7661,7 @@
    ],
    "id": "anteriad-com",
    "name": "Anteriad, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://anteriad.com/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://anteriad.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -7679,7 +7679,7 @@
    ],
    "id": "apollo-io",
    "name": "Apollo.io (Zenleads, Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.apollo.io/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.apollo.io/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -7703,7 +7703,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://apollointeractive.com;"
+   "website": "https://apollointeractive.com"
   },
   {
    "category": "other",
@@ -7733,7 +7733,7 @@
    ],
    "id": "applovin-com",
    "name": "AppLovin Corporation",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://legal.applovin.com/privacy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://legal.applovin.com/privacy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -8147,13 +8147,13 @@
    ],
    "id": "bigdbm-com",
    "name": "PublicNSA LLC dba BIGDBM (BIGDBM)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://optout.bigdbm.com/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://optout.bigdbm.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://bigdbm.com;"
+   "website": "https://bigdbm.com"
   },
   {
    "category": "other",
@@ -8201,7 +8201,7 @@
    ],
    "id": "biscred-com",
    "name": "Biscred",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.biscred.com/do-not-sell-my-information;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.biscred.com/do-not-sell-my-information",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -8219,7 +8219,7 @@
    ],
    "id": "blackbaud-com",
    "name": "Blackbaud, Inc",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.blackbaud.com/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.blackbaud.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -8297,7 +8297,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://bluefireleads.com;"
+   "website": "https://bluefireleads.com"
   },
   {
    "category": "other",
@@ -8459,7 +8459,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://buildertrend.com;"
+   "website": "https://buildertrend.com"
   },
   {
    "category": "other",
@@ -8471,7 +8471,7 @@
    ],
    "id": "bulldogmediagroup-com",
    "name": "Bulldog Media Group (BMG Services, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.bulldogmediagroup.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.bulldogmediagroup.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -8543,13 +8543,13 @@
    ],
    "id": "campaigner-com",
    "name": "Campaigner; SMTP (J2 Global Canada Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.campaigner.com/legal/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.campaigner.com/legal/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://campaigner.com;"
+   "website": "https://campaigner.com"
   },
   {
    "category": "other",
@@ -8567,7 +8567,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://candl.app;"
+   "website": "https://candl.app"
   },
   {
    "category": "other",
@@ -8597,7 +8597,7 @@
    ],
    "id": "captiv8-io",
    "name": "Captiv8 Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://captiv8.io/policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://captiv8.io/policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -8849,7 +8849,7 @@
    ],
    "id": "clarivate-com",
    "name": "Clarivate",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacyportal.onetrust.com/webform/7636e208-dda4-4218-8026-e1bc155873fc/draft/8651c266-68d4-43a8-b7ca-7bd8398843d6;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacyportal.onetrust.com/webform/7636e208-dda4-4218-8026-e1bc155873fc/draft/8651c266-68d4-43a8-b7ca-7bd8398843d6",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -8957,7 +8957,7 @@
    ],
    "id": "coasttechnology-com",
    "name": "Coast Technology, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://coasttechnology.com/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://coasttechnology.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9029,7 +9029,7 @@
    ],
    "id": "commonroom-io",
    "name": "Common Room, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.commonroom.io/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.commonroom.io/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9083,7 +9083,7 @@
    ],
    "id": "completemedicallists-com",
    "name": "Complete Medical Lists, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.completemedicallists.com/privacy.php;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.completemedicallists.com/privacy.php",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9119,7 +9119,7 @@
    ],
    "id": "connectedinvestors-com",
    "name": "Connected Investors, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://connectedinvestors.com/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://connectedinvestors.com/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9245,13 +9245,13 @@
    ],
    "id": "coxautoinc-com",
    "name": "Cox Automotive, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.coxautoinc.com/privacy-statement/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.coxautoinc.com/privacy-statement/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://coxautoinc.com;"
+   "website": "https://coxautoinc.com"
   },
   {
    "category": "other",
@@ -9263,7 +9263,7 @@
    ],
    "id": "crexi-com",
    "name": "CREXI (Commercial Real Estate Exchange, Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.crexi.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.crexi.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9299,7 +9299,7 @@
    ],
    "id": "crosspixel-net",
    "name": "Cross Pixel Media, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacy.crsspxl.com/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacy.crsspxl.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9353,7 +9353,7 @@
    ],
    "id": "customers-ai",
    "name": "Customers.ai (MobileMonkey, Inc)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://customers.ai/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://customers.ai/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9515,7 +9515,7 @@
    ],
    "id": "datamangroup-com",
    "name": "Dataman Group Inc",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.datamangroup.com/privacy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.datamangroup.com/privacy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9593,7 +9593,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://date-detective.app;"
+   "website": "https://date-detective.app"
   },
   {
    "category": "other",
@@ -9659,7 +9659,7 @@
    ],
    "id": "dealmachine-com",
    "name": "DealMachine (DealMachine Operations Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacyrequest.dealmachine.com/remove;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacyrequest.dealmachine.com/remove",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9695,7 +9695,7 @@
    ],
    "id": "decisionlinks-com",
    "name": "DecisionLinks (DecisionLinks LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.decisionlinks.com/legal-pages/your-privacy-choices;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.decisionlinks.com/legal-pages/your-privacy-choices",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9731,7 +9731,7 @@
    ],
    "id": "deepsync-com",
    "name": "Deep Sync (Compact Information Systems, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacy.deepsync.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacy.deepsync.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9784,8 +9784,8 @@
     "ca_registry"
    ],
    "id": "deloitte-com",
-   "name": "Deloitte Financial Advisory Services LLP",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://datasubject.deloitte.com",
+   "name": "Deloitte Consulting LLP",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://datasubject.deloitte.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9839,7 +9839,7 @@
    ],
    "id": "dice-com",
    "name": "Dice.com (Dice Career Solutions, Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.dice.com/about/ccpa;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.dice.com/about/ccpa",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9929,7 +9929,7 @@
    ],
    "id": "dnb-com",
    "name": "Dun and Bradstreet Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.dnb.com/en-us/why-dnb/data-transparency.html;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.dnb.com/en-us/why-dnb/data-transparency.html",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -9947,7 +9947,7 @@
    ],
    "id": "donorbase-com",
    "name": "DonorBase (DonorBase, Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://donorbase.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://donorbase.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10127,7 +10127,7 @@
    ],
    "id": "eltoro-com",
    "name": "El Toro.com, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://eltoro.com/your-privacy-choices/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://eltoro.com/your-privacy-choices/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10163,13 +10163,13 @@
    ],
    "id": "enformion-com",
    "name": "Tracers.com; EnformionGO (Enformion, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.enformion.com/privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.enformion.com/privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://enformion.com;"
+   "website": "https://enformion.com"
   },
   {
    "category": "other",
@@ -10199,7 +10199,7 @@
    ],
    "id": "enlyft-com",
    "name": "Enlyft (Enlyft Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://enlyft.com/tech/check-email;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://enlyft.com/tech/check-email",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10277,7 +10277,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://erepublic.com;"
+   "website": "https://erepublic.com"
   },
   {
    "category": "other",
@@ -10307,7 +10307,7 @@
    ],
    "id": "evertrue-com",
    "name": "EverTrue; DonorSearch (EverView HoldCo, Inc)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.evertrue.com/privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.evertrue.com/privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10403,7 +10403,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://exactmatchmarketing.com;"
+   "website": "https://exactmatchmarketing.com"
   },
   {
    "category": "other",
@@ -10433,7 +10433,7 @@
    ],
    "id": "experian-com",
    "name": "Experian Information Solutions, Inc",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.experian.com/privacy/us-consumer-data-privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.experian.com/privacy/us-consumer-data-privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10469,7 +10469,7 @@
    ],
    "id": "explorium-ai",
    "name": "Explorium (Explorium Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.explorium.ai/do-not-sell-my-personal-info/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.explorium.ai/do-not-sell-my-personal-info/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10487,7 +10487,7 @@
    ],
    "id": "eyeota-com",
    "name": "Eyeota Pte Ltd",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.eyeota.com/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.eyeota.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10511,7 +10511,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://famousbirthdays.com;"
+   "website": "https://famousbirthdays.com"
   },
   {
    "category": "other",
@@ -10559,7 +10559,7 @@
    ],
    "id": "fetch-com",
    "name": "Fetch Rewards, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://fetch.com/privacy-policy.;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://fetch.com/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10631,7 +10631,7 @@
    ],
    "id": "findem-ai",
    "name": "Findem, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.findem.ai/privacy-policy-platform;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.findem.ai/privacy-policy-platform",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10709,7 +10709,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://firstdirectmarketing.com;"
+   "website": "https://firstdirectmarketing.com"
   },
   {
    "category": "other",
@@ -10757,7 +10757,7 @@
    ],
    "id": "fogdatascience-com",
    "name": "Fog Data Science LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.fogdatascience.com/opt-out;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.fogdatascience.com/opt-out",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10775,7 +10775,7 @@
    ],
    "id": "forager-ai",
    "name": "Forager.ai, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://app.forager.ai/privacy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://app.forager.ai/privacy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10811,13 +10811,13 @@
    ],
    "id": "fourcornerhome-com",
    "name": "Four Corner Media Corp",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://fourcornerhome.com/data-privacy-form/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://fourcornerhome.com/data-privacy-form/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://fourcornerhome.com;"
+   "website": "https://fourcornerhome.com"
   },
   {
    "category": "other",
@@ -10865,7 +10865,7 @@
    ],
    "id": "fourthwall-tv",
    "name": "FourthWall (FourthWall Media, Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.fourthwall.tv/privacy-fourthwall;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.fourthwall.tv/privacy-fourthwall",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -10919,7 +10919,7 @@
    ],
    "id": "fullcontact-com",
    "name": "Full Contact, Blackbox, Alfred (J2 Martech Corp)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://platform.fullcontact.com/your-privacy-choices;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://platform.fullcontact.com/your-privacy-choices",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11009,7 +11009,7 @@
    ],
    "id": "getliminal-com",
    "name": "Liminal; iFish Digital; Lead Lure (Nachal Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://getliminal.com/privacypolicy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://getliminal.com/privacypolicy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11027,7 +11027,7 @@
    ],
    "id": "getrev-ai",
    "name": "GetRev (LeadCrunch)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://getrev.ai;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://getrev.ai",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11045,13 +11045,13 @@
    ],
    "id": "giantpartners-com",
    "name": "Giant Partners, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.giantpartners.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.giantpartners.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://giantpartners.com;"
+   "website": "https://giantpartners.com"
   },
   {
    "category": "other",
@@ -11297,7 +11297,7 @@
    ],
    "id": "health-union-com",
    "name": "Health Union, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacyportal.onetrust.com/webform/c402d2db-7536-4212-a23d-ed4a33c1b3b2/e3aec736-7c0a-4313-a3e7-132ff601397a;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacyportal.onetrust.com/webform/c402d2db-7536-4212-a23d-ed4a33c1b3b2/e3aec736-7c0a-4313-a3e7-132ff601397a",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11321,7 +11321,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://healthcare.com;"
+   "website": "https://healthcare.com"
   },
   {
    "category": "other",
@@ -11369,7 +11369,7 @@
    ],
    "id": "heartbeat-ai",
    "name": "Heartbeat AI (Heartbeat.AI Inc)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://heartbeat.ai/policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://heartbeat.ai/policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11405,7 +11405,7 @@
    ],
    "id": "hightouch-com",
    "name": "Hightouch (Carry Technologies Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://preferences.hightouch.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://preferences.hightouch.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11441,13 +11441,13 @@
    ],
    "id": "hubspot-com",
    "name": "HubSpot, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://legal.hubspot.com/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://legal.hubspot.com/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://hubspot.com;"
+   "website": "https://hubspot.com"
   },
   {
    "category": "other",
@@ -11513,7 +11513,7 @@
    ],
    "id": "idatabasesolutions-com",
    "name": "Innovative Database Solutions, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://idatabasesolutions.com/personal-information-request-all-other-states/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://idatabasesolutions.com/personal-information-request-all-other-states/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11585,7 +11585,7 @@
    ],
    "id": "ileads-com",
    "name": "iLeads.com, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://ileads.com/submitrequest/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://ileads.com/submitrequest/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11603,7 +11603,7 @@
    ],
    "id": "illumin-com",
    "name": "illumin Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://illumin.com/legalcenter/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://illumin.com/legalcenter/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11621,7 +11621,7 @@
    ],
    "id": "inboundinsight-com",
    "name": "Inbound Insight (Inbound Insight, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://inboundinsight.com/ccpa;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://inboundinsight.com/ccpa",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11639,7 +11639,7 @@
    ],
    "id": "indexexchange-com",
    "name": "Index Exchange Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.indexexchange.com/privacy/exchange-platform-privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.indexexchange.com/privacy/exchange-platform-privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11675,13 +11675,13 @@
    ],
    "id": "infopay-com",
    "name": "InfoPay, Inc",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.infopay.com/privacy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.infopay.com/privacy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://infopay.com;"
+   "website": "https://infopay.com"
   },
   {
    "category": "other",
@@ -11717,7 +11717,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://informatechtarget.com;"
+   "website": "https://informatechtarget.com"
   },
   {
    "category": "other",
@@ -11765,7 +11765,7 @@
    ],
    "id": "inmarket-com",
    "name": "InMarket (InMarket Media, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://preferences.inmarket.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://preferences.inmarket.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11783,7 +11783,7 @@
    ],
    "id": "instantly-ai",
    "name": "Instantly.ai (Foo Monk, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://app.instantly.ai/privacy/info;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://app.instantly.ai/privacy/info",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11813,31 +11813,13 @@
    "category": "other",
    "channel": "email",
    "confidence": "listed",
-   "email": "legal@intelius.com",
-   "flags": [
-    "ca_registry"
-   ],
-   "id": "intelius-com",
-   "name": "Intelius, US Search, US Search Pro (Intelius, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.intelius.com/privacy-center",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://intelius.com;"
-  },
-  {
-   "category": "other",
-   "channel": "email",
-   "confidence": "listed",
    "email": "privacy@intentiq.com",
    "flags": [
     "ca_registry"
    ],
    "id": "intentiq-com",
    "name": "Intent IQ LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.intentiq.com/opt-out/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.intentiq.com/opt-out/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11855,7 +11837,7 @@
    ],
    "id": "intentsify-io",
    "name": "Intentsify, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://intentsify.io/privacy-policy/consumer-data-privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://intentsify.io/privacy-policy/consumer-data-privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -11915,7 +11897,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://iqviadigital.com;"
+   "website": "https://iqviadigital.com"
   },
   {
    "category": "other",
@@ -12089,7 +12071,7 @@
    ],
    "id": "jwx-com",
    "name": "Connatix Native Exchange Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.jwx.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.jwx.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -12143,7 +12125,7 @@
    ],
    "id": "keymarketingadvantage-com",
    "name": "Key Marketing Advantage",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://keymarketingadvantage.com/do_not_use_my_personal_information;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://keymarketingadvantage.com/do_not_use_my_personal_information",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -12161,7 +12143,7 @@
    ],
    "id": "kindsight-io",
    "name": "Kindsight (iWave Information Systems)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://kindsight.io/privacy-policy/#iwave;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://kindsight.io/privacy-policy/#iwave",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -12293,7 +12275,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://lead411.com;"
+   "website": "https://lead411.com"
   },
   {
    "category": "other",
@@ -12473,7 +12455,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://liftbasedata.com;"
+   "website": "https://liftbasedata.com"
   },
   {
    "category": "other",
@@ -12485,7 +12467,7 @@
    ],
    "id": "lightboxre-com",
    "name": "LightBox Parent, L.P.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.lightboxre.com/privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.lightboxre.com/privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -12509,7 +12491,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://lightcast.io;"
+   "website": "https://lightcast.io"
   },
   {
    "category": "other",
@@ -12539,7 +12521,7 @@
    ],
    "id": "listkit-io",
    "name": "ListKit LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.listkit.io/privacy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.listkit.io/privacy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -12647,7 +12629,7 @@
    ],
    "id": "locatesmarter-com",
    "name": "LocateSmarter, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://locatesmarter.com/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://locatesmarter.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -12671,7 +12653,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://logictree.com;"
+   "website": "https://logictree.com"
   },
   {
    "category": "other",
@@ -12683,7 +12665,7 @@
    ],
    "id": "lookify-io",
    "name": "Lookify.io",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://lookify.io/ccpa-privacy-statement;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://lookify.io/ccpa-privacy-statement",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -12791,7 +12773,7 @@
    ],
    "id": "magnite-com",
    "name": "Magnite Inc",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.magnite.com/legal/user-choice-portal/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.magnite.com/legal/user-choice-portal/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -12899,7 +12881,7 @@
    ],
    "id": "matchbookdata-com",
    "name": "Matchbook Data, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.matchbookdata.com/privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.matchbookdata.com/privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -12971,7 +12953,7 @@
    ],
    "id": "medprosystems-com",
    "name": "MedPro Systems (MedPro Systems, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.medprosystems.com/privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.medprosystems.com/privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -13007,7 +12989,7 @@
    ],
    "id": "melissa-com",
    "name": "Melissa (Melissa Data Corporation)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.melissa.com/privacy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.melissa.com/privacy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -13187,13 +13169,13 @@
    ],
    "id": "mobilityglobal-com",
    "name": "Mobility Global; S&P Global (R.L. Polk & Co.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.mobiityglobal.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.mobiityglobal.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://mobilityglobal.com;"
+   "website": "https://mobilityglobal.com"
   },
   {
    "category": "other",
@@ -13295,7 +13277,7 @@
    ],
    "id": "mrss-com",
    "name": "M+R (M&R Strategic Services, Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.mrss.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.mrss.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -13475,7 +13457,7 @@
    ],
    "id": "nordicdataresources-com",
    "name": "Nordic Data Resources AS",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.nordicdataresources.com/netprivacypolicy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.nordicdataresources.com/netprivacypolicy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -13499,7 +13481,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://oan.pl;"
+   "website": "https://oan.pl"
   },
   {
    "category": "other",
@@ -13571,7 +13553,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://omginc.xyz;"
+   "website": "https://omginc.xyz"
   },
   {
    "category": "other",
@@ -13691,7 +13673,7 @@
    ],
    "id": "outlogic-io",
    "name": "Outlogic, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://outlogic.io/opt-out-form/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://outlogic.io/opt-out-form/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14033,7 +14015,7 @@
    ],
    "id": "possiblenow-com",
    "name": "PossibleNOW, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.possiblenow.com/privacy-statement-california;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.possiblenow.com/privacy-statement-california",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14081,13 +14063,13 @@
    "category": "other",
    "channel": "email",
    "confidence": "listed",
-   "email": "placeiq.privacy@precisely.com",
+   "email": "privacy@precisely.com",
    "flags": [
     "ca_registry"
    ],
    "id": "precisely-com",
-   "name": "PlaceIQ; PIQ (PlaceIQ, Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.precisely.com/legal/placeiq-california-notice-at-collection-and-privacy-notice",
+   "name": "Precisely (Precisely Software Incorporated)",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.precisely.com/legal/california-notice-at-collection-and-privacy-notice",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14105,7 +14087,7 @@
    ],
    "id": "predactiv-com",
    "name": "ShareThis (Predactiv)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.predactiv.cm;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.predactiv.cm",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14177,7 +14159,7 @@
    ],
    "id": "propertyradar-com",
    "name": "PropertyRadar, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.propertyradar.com/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.propertyradar.com/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14195,7 +14177,7 @@
    ],
    "id": "prospectbase-com",
    "name": "ProspectBase UK Limited",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.prospectbase.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.prospectbase.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14303,7 +14285,7 @@
    ],
    "id": "quadrant-io",
    "name": "Quadrant Global Pte. Ltd.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.quadrant.io/manage-my-data;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.quadrant.io/manage-my-data",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14345,7 +14327,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://quorum.inc;"
+   "website": "https://quorum.inc"
   },
   {
    "category": "other",
@@ -14399,7 +14381,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://rayinsights.com;"
+   "website": "https://rayinsights.com"
   },
   {
    "category": "other",
@@ -14411,13 +14393,13 @@
    ],
    "id": "realeflow-com",
    "name": "Realeflow LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.realeflow.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.realeflow.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://realeflow.com;"
+   "website": "https://realeflow.com"
   },
   {
    "category": "other",
@@ -14429,7 +14411,7 @@
    ],
    "id": "realintent-co",
    "name": "REAL INTENT INC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.realintent.co/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.realintent.co/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14447,7 +14429,7 @@
    ],
    "id": "realsourcedata-com",
    "name": "RealSource, Inc",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.realsourcedata.com/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.realsourcedata.com/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14591,13 +14573,13 @@
    ],
    "id": "retention-com",
    "name": "RETENTION.COM; RB2B (GETEMAILS LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.retention.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.retention.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://retention.com;"
+   "website": "https://retention.com"
   },
   {
    "category": "other",
@@ -14609,7 +14591,7 @@
    ],
    "id": "revcontent-com",
    "name": "RevContent, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.revcontent.com/policy/privacy-policy#your-privacy-rights-and-choices;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.revcontent.com/policy/privacy-policy#your-privacy-rights-and-choices",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14717,7 +14699,7 @@
    ],
    "id": "richmediallc-com",
    "name": "Rich Media LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://richmediallc.com/privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://richmediallc.com/privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14741,7 +14723,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://ripple-fx.com;"
+   "website": "https://ripple-fx.com"
   },
   {
    "category": "other",
@@ -14753,7 +14735,7 @@
    ],
    "id": "risk-lexisnexis-com",
    "name": "LexisNexis Risk Solutions FL Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://risk.lexisnexis.com/state-privacy-act-notice;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://risk.lexisnexis.com/state-privacy-act-notice",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -14861,13 +14843,13 @@
    ],
    "id": "rushmorelabs-com",
    "name": "Censai Analytics (Rushmore Labs, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://rushmorelabs.com/california-privacy-notice;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://rushmorelabs.com/california-privacy-notice",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://rushmorelabs.com;"
+   "website": "https://rushmorelabs.com"
   },
   {
    "category": "other",
@@ -14933,7 +14915,7 @@
    ],
    "id": "samba-tv",
    "name": "Samba TV, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.samba.tv/users/privacy-policy?lang=en;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.samba.tv/users/privacy-policy?lang=en",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15077,7 +15059,7 @@
    ],
    "id": "senioroi-com",
    "name": "SenioROI, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://senioroi.com/privacy-request/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://senioroi.com/privacy-request/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15149,7 +15131,7 @@
    ],
    "id": "sheerid-com",
    "name": "SheerID (SheerID, Inc.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.sheerid.com/global-privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.sheerid.com/global-privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15245,7 +15227,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://slashdotmedia.com;"
+   "website": "https://slashdotmedia.com"
   },
   {
    "category": "other",
@@ -15275,7 +15257,7 @@
    ],
    "id": "smartmove-us",
    "name": "CTAM LeadShare Corp.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.smartmove.us/company/privacy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.smartmove.us/company/privacy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15293,7 +15275,7 @@
    ],
    "id": "sms-inc-com",
    "name": "Specialists Marketing Services, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://sms-inc.com/privacy-notice/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://sms-inc.com/privacy-notice/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15311,7 +15293,7 @@
    ],
    "id": "snov-io",
    "name": "Snovio Inc",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://snov.io/do-not-sell-my-personal-information;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://snov.io/do-not-sell-my-personal-information",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15347,7 +15329,7 @@
    ],
    "id": "sojern-com",
    "name": "Sojern (Sojern, Inc)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.sojern.com/privacy/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.sojern.com/privacy/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15383,7 +15365,7 @@
    ],
    "id": "sovrn-com",
    "name": "Sovrn, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.sovrn.com/privacy-policy/policy-center/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.sovrn.com/privacy-policy/policy-center/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15431,24 +15413,6 @@
    "category": "other",
    "channel": "email",
    "confidence": "listed",
-   "email": "jmatthes@spokeo.com",
-   "flags": [
-    "ca_registry"
-   ],
-   "id": "spokeo-com",
-   "name": "Spokeo, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.spokeo.com/privacy-policy;",
-   "relistDays": 90,
-   "requiredFields": [
-    "full_name"
-   ],
-   "verification": "unknown",
-   "website": "https://spokeo.com;"
-  },
-  {
-   "category": "other",
-   "channel": "email",
-   "confidence": "listed",
    "email": "privacy@sportsilab.com",
    "flags": [
     "ca_registry"
@@ -15491,7 +15455,7 @@
    ],
    "id": "spycloud-com",
    "name": "SpyCloud Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://spycloud.com/legal/privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://spycloud.com/legal/privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15617,13 +15581,13 @@
    ],
    "id": "stirista-com",
    "name": "Stirista, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.stirista.com/privacy-policy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.stirista.com/privacy-policy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://stirista.com;"
+   "website": "https://stirista.com"
   },
   {
    "category": "other",
@@ -15707,7 +15671,7 @@
    ],
    "id": "swordfish-ai",
    "name": "Swordfish AI (Swordfish AI Inc)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://swordfish.ai/policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://swordfish.ai/policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15785,7 +15749,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://tauxbe.com;"
+   "website": "https://tauxbe.com"
   },
   {
    "category": "other",
@@ -15815,7 +15779,7 @@
    ],
    "id": "telephonelists-biz",
    "name": "Electronic Voice Services, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.telephonelists.biz/privacy-notice-for-residents-of-california;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.telephonelists.biz/privacy-notice-for-residents-of-california",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15851,7 +15815,7 @@
    ],
    "id": "thebridgecorp-com",
    "name": "BRIDGE (OWMN, LTD.)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.thebridgecorp.com/our-approach-to-data-privacy/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.thebridgecorp.com/our-approach-to-data-privacy/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -15983,7 +15947,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://toptopleads.com;"
+   "website": "https://toptopleads.com"
   },
   {
    "category": "other",
@@ -15995,7 +15959,7 @@
    ],
    "id": "traackr-com",
    "name": "Traackr, Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.traackr.com/legal/privacy-policy;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.traackr.com/legal/privacy-policy",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -16199,7 +16163,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://unearthcampaigns.com;"
+   "website": "https://unearthcampaigns.com"
   },
   {
    "category": "other",
@@ -16247,13 +16211,13 @@
    ],
    "id": "upscapital-com",
    "name": "UPS Capital Corporation",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://upscapital.com;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://upscapital.com",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://upscapital.com;"
+   "website": "https://upscapital.com"
   },
   {
    "category": "other",
@@ -16337,7 +16301,7 @@
    ],
    "id": "usdatacorporation-com",
    "name": "US Data Corporation",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.usdatacorporation.com/do-not-sell-my-info/?utm_source=google_ads&utm_medium=ppc&utm_term=us&gclid=undefined;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.usdatacorporation.com/do-not-sell-my-info/?utm_source=google_ads&utm_medium=ppc&utm_term=us&gclid=undefined",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -16487,7 +16451,7 @@
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://versium.com;"
+   "website": "https://versium.com"
   },
   {
    "category": "other",
@@ -16607,13 +16571,13 @@
    ],
    "id": "vizio-com",
    "name": "VIZIO Services, LLC",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacyportal-cdn.onetrust.com/dsarwebform/41aebd10-58ee-4c98-9dd5-aa66c9be664a/0099df9c-c0aa-4bf7-bd5f-7f4ff46768f6.html;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://privacyportal-cdn.onetrust.com/dsarwebform/41aebd10-58ee-4c98-9dd5-aa66c9be664a/0099df9c-c0aa-4bf7-bd5f-7f4ff46768f6.html",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
    ],
    "verification": "unknown",
-   "website": "https://vizio.com;"
+   "website": "https://vizio.com"
   },
   {
    "category": "other",
@@ -16625,7 +16589,7 @@
    ],
    "id": "vrtcal-com",
    "name": "VRTCAL Markets Inc.",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.vrtcal.com/docs/PrivacyPolicy-Advertising.pdf;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.vrtcal.com/docs/PrivacyPolicy-Advertising.pdf",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -16787,7 +16751,7 @@
    ],
    "id": "wurl-com",
    "name": "WURL (WURL, LLC)",
-   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.wurl.com/;",
+   "notes": "Registered data broker (California Data Broker Registry). Privacy rights page: https://www.wurl.com/",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -19109,7 +19073,7 @@
    ],
    "id": "monevo-com",
    "name": "Monevo Inc",
-   "notes": "Registered data broker (Oregon, Texas, Vermont data broker registries). Opt-out page: https://www.monevo.us/privacy-portal.",
+   "notes": "Registered data broker (Oregon, Texas, Vermont data broker registries). Opt-out page: https://www.monevo.us/privacy-portal",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -19793,7 +19757,7 @@
    ],
    "id": "skyhook-com",
    "name": "Skyhook Holding, Inc.",
-   "notes": "Registered data broker (Vermont data broker registry). Opt-out page: https://www.skyhook.com/opt-out-of-skyhook-products.",
+   "notes": "Registered data broker (Vermont data broker registry). Opt-out page: https://www.skyhook.com/opt-out-of-skyhook-products",
    "relistDays": 90,
    "requiredFields": [
     "full_name"
@@ -20378,5 +20342,5 @@
    "website": "https://zeotap.com"
   }
  ],
- "version": 20261221152904
+ "version": 20261229030452
 }

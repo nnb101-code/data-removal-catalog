@@ -731,6 +731,7 @@
    "domain": "carneydirect.com",
    "email": "privacy@carneydirect.com",
    "name": "GUIDESTAR DIRECT CORP",
+   "privacyPage": "https://mailto:privacy@carneydirect.com?Subject=Privacy%20Policy%20%E2%80%93%20Opt%20Out%20Request",
    "states": [
     "OR",
     "TX",
@@ -807,7 +808,7 @@
    "domain": "checksecrets.com",
    "email": "support@checksecrets.com",
    "name": "TRUTH NOW LLC",
-   "privacyPage": "https://www.checksecrets.com/optOut/name/landing.",
+   "privacyPage": "https://www.checksecrets.com/optOut/name/landing",
    "states": [
     "OR",
     "VT"
@@ -1626,7 +1627,7 @@
    "domain": "exlservice.com",
    "email": "privacy@exlservice.com",
    "name": "Exlservice.Com",
-   "privacyPage": "https://privacy-central.securiti.ai/#/dsr-universal/4cf95bf6-78ca-4b1a-b55e-7ae4748468e8",
+   "privacyPage": "https://mailto:Privacy@exlservice.com",
    "states": [
     "VT"
    ]
@@ -2923,7 +2924,7 @@
    "domain": "monevo.com",
    "email": "usacompliance@monevo.com",
    "name": "Monevo Inc",
-   "privacyPage": "https://www.monevo.us/privacy-portal.",
+   "privacyPage": "https://www.monevo.us/privacy-portal",
    "states": [
     "OR",
     "TX",
@@ -3379,7 +3380,7 @@
    "domain": "privaterecords.net",
    "email": "support@privaterecords.net",
    "name": "PRIVATE RECORDS LLC",
-   "privacyPage": "https://www.privaterecords.net/optOut/name/landing.",
+   "privacyPage": "https://www.privaterecords.net/optOut/name/landing",
    "states": [
     "OR",
     "VT"
@@ -3922,7 +3923,7 @@
    "domain": "skyhook.com",
    "email": "privacy@skyhook.com",
    "name": "Skyhook Holding, Inc.",
-   "privacyPage": "https://www.skyhook.com/opt-out-of-skyhook-products.",
+   "privacyPage": "https://www.skyhook.com/opt-out-of-skyhook-products",
    "states": [
     "VT"
    ]
@@ -4707,6 +4708,7 @@
    "domain": "xcelerated.com",
    "email": "privacy@xcelerated.com",
    "name": "Xcelerated Data LLC",
+   "privacyPage": "https://mailto:privacy@xcelerated.com?subject=Opt-out%20Request",
    "states": [
     "VT"
    ]
