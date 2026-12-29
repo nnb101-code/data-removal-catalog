@@ -23,6 +23,7 @@ The output is deterministic for the same inputs and version, so the signature on
 """
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -46,6 +47,46 @@ CATEGORIES = {"people_search", "marketing", "b2b", "phone_directory", "other"}
 def domain(url):
     host = urlparse(url if "://" in url else "https://" + url).netloc.lower()
     return host[4:] if host.startswith("www.") else host
+
+
+# A real host name: letters, digits and hyphens in dot-separated labels, with a letter in the last one.
+HOST = re.compile(r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]*[a-z][a-z0-9-]*$")
+EMAIL = re.compile(r"^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$")
+
+
+def text(value):
+    """A stripped string, or "" for null, numbers and other non-text values from an input file."""
+    return value.strip() if isinstance(value, str) else ""
+
+
+def https_url(value):
+    """The address with an https scheme, or "" when it is not a plain address on a real host name.
+    Only a scheme at the start changes: an "http://" later in the address (a query value) stays as it is."""
+    url = text(value)
+    if not url or any(ch.isspace() or ord(ch) < 32 for ch in url):
+        return ""
+    url = re.sub(r"^https?://", "https://", url, flags=re.IGNORECASE)
+    if not url.startswith("https://"):
+        return ""
+    try:
+        host = urlparse(url).hostname or ""
+    except ValueError:  # for example a broken "[...]" address
+        return ""
+    return url if HOST.fullmatch(host) else ""
+
+
+def clean_domain(value):
+    """A registry entry's domain without "www." and stray separators ("a.com;"), or "" if it is not a host name."""
+    d = text(value).lower()
+    d = re.split(r"[\s;,/]+", d)[0].strip(".") if d else ""
+    d = d[4:] if d.startswith("www.") else d
+    return d if HOST.fullmatch(d) else ""
+
+
+def clean_page(value):
+    """A registry entry's privacy page as an https address, without a trailing ";" or ",", or None."""
+    url = re.split(r"[\s;]+", text(value))[0].rstrip(",.") if text(value) else ""
+    return https_url(url) or None
 
 
 def slug(text):
@@ -92,9 +133,13 @@ def check_source(s):
     bad = set(s["requiredFields"]) - FIELDS
     if bad:
         fail(f"{s['id']}: unknown fields {sorted(bad)}")
-    for key in ("website", "optOutUrl", "searchUrl"):
-        if s.get(key) and not s[key].startswith("https://"):
-            fail(f"{s['id']}: {key} must be https")
+    for key in ("website", "optOutUrl"):
+        if s.get(key) and not https_url(s[key]):
+            fail(f"{s['id']}: {key} must be a plain https address: {s[key]!r}")
+    if s.get("searchUrl") and not s["searchUrl"].startswith("https://"):
+        fail(f"{s['id']}: searchUrl must be https")
+    if s.get("email") and not EMAIL.fullmatch(s["email"]):
+        fail(f"{s['id']}: bad email address {s['email']!r}")
     bad_flags = set(s.get("flags", [])) - FLAGS
     if bad_flags:
         fail(f"{s['id']}: unknown flags {sorted(bad_flags)}")
@@ -116,13 +161,15 @@ def check_source(s):
 
 
 def from_optery(entry):
-    name = (entry.get("title") or entry.get("name") or "").strip()
-    website = (entry.get("website") or entry.get("url") or "").strip()
-    if website and not website.startswith("http"):
+    name = text(entry.get("title")) or text(entry.get("name"))
+    website = text(entry.get("website")) or text(entry.get("url"))
+    if website and not re.match(r"^https?://", website, re.IGNORECASE):
         website = "https://" + website
-    website = website.replace("http://", "https://")
-    opt_out = entry.get("opt_out_url", "").strip().replace("http://", "https://")
-    email = entry.get("email", "").strip()
+    website = https_url(website)
+    # Checked before the channel is chosen, so a malformed value never leaves a channel without its address.
+    opt_out = https_url(entry.get("opt_out_url"))
+    email = text(entry.get("email"))
+    email = email if EMAIL.fullmatch(email) else ""
     channel = "web_form" if opt_out else ("email" if email else "guided")
     s = {
         "id": slug(domain(website) or name),
@@ -134,9 +181,9 @@ def from_optery(entry):
         "verification": "unknown",
         "confidence": "listed",
     }
-    if opt_out.startswith("https://"):
+    if opt_out:
         s["optOutUrl"] = opt_out
-    if email and "@" in email:
+    if email:
         s["email"] = email
     return s
 
@@ -155,7 +202,9 @@ def load_ddg(folder):
     out = {}
     for path in sorted(glob.glob(os.path.join(folder, "*.json"))):
         d = json.load(open(path, encoding="utf-8"))
-        dom = domain(d.get("url", ""))
+        if not isinstance(d, dict):
+            continue
+        dom = domain(text(d.get("url")))
         if not dom:
             continue
         facts = {"name": d.get("name") or dom, "domain": dom, "optOutUrl": d.get("optOutUrl"), "parent": d.get("parent"),
@@ -172,9 +221,11 @@ def load_ddg(folder):
                 if step.get("optOutType") == "parentSiteOptOut":
                     facts["viaParent"] = True
                 kinds = {a.get("actionType") for a in actions}
-                if "emailConfirmation" in kinds:
+                # "getEmailData" reads a token or code from the site's email, so it is an email check too.
+                if kinds & {"emailConfirmation", "getEmailData"}:
                     facts["verification"] = "email_link"
-                elif actions:
+                # Only when no other opt-out step has said anything: a later step never undoes an email check.
+                elif actions and facts["verification"] == "unknown":
                     facts["verification"] = "none"
                 if "getCaptchaInfo" in kinds or "solveCaptcha" in kinds:
                     facts["flags"].add("captcha")
@@ -187,8 +238,11 @@ def load_ddg(folder):
         if facts["searchUrl"]:
             for part in TEMPLATE_PART.findall(facts["searchUrl"]):
                 var, *mods = part.split("|")
-                if var not in SEARCH_VARS or any(m.split(":")[0] not in SEARCH_MODS for m in mods):
+                bad_mod = any(m.split(":")[0] not in SEARCH_MODS for m in mods)
+                # An age range needs the site's list of ranges; without it the address can't be filled.
+                if var not in SEARCH_VARS or bad_mod or ("ageRange" in mods and not facts["ageRanges"]):
                     facts["searchUrl"] = None
+                    facts["ageRanges"] = None
                     break
         out[dom] = facts
     return out
@@ -207,6 +261,10 @@ def apply_ddg(s, facts, ddg, prepared):
     parent = ddg.get(domain(facts["parent"] or "")) if facts["viaParent"] else None
     if parent:
         opt_out = parent["optOutUrl"] or opt_out
+    # Nothing to open: the source stays as it was, with no owner or "via parent" note that points nowhere.
+    if not isinstance(opt_out, str) or not opt_out.startswith("https://") or not https_url(opt_out):
+        return
+    if parent:
         s["owner"] = parent["name"]
         s["flags"] = sorted(set(s.get("flags", [])) | {"removal_via_parent"})
         # DuckDuckGo sends this site's opt-out to the parent; that it really removes the listing here is
@@ -215,8 +273,6 @@ def apply_ddg(s, facts, ddg, prepared):
         fields, verification, flags = parent["fields"], parent["verification"], parent["flags"]
     else:
         fields, verification, flags = facts["fields"], facts["verification"], facts["flags"]
-    if not opt_out or not opt_out.startswith("https://"):
-        return
     s["channel"] = "web_form"
     s["optOutUrl"] = opt_out
     s["requiredFields"] = sorted(fields or {"full_name"})
@@ -228,8 +284,9 @@ def apply_ddg(s, facts, ddg, prepared):
 def next_version(requested, previous_path="catalog.json"):
     """Strictly increasing, so two publishes in the same second still get different numbers."""
     try:
-        previous = json.load(open(previous_path, encoding="utf-8")).get("version", 0)
-    except (OSError, ValueError):
+        previous = json.load(open(previous_path, encoding="utf-8")).get("version") or 0
+        previous = previous if isinstance(previous, int) else 0
+    except (OSError, ValueError, AttributeError):
         previous = 0
     return requested if requested > previous else previous + 1
 
@@ -248,6 +305,11 @@ def main():
     curated = json.load(open("sources/curated.json", encoding="utf-8"))
     laws = json.load(open("sources/laws.json", encoding="utf-8"))
     optery = json.load(open(a.optery, encoding="utf-8"))
+    # A broken or moved upstream must never publish a shrunken catalog with a valid signature.
+    if not isinstance(optery, list) or sum(1 for e in optery if isinstance(e, dict) and e.get("type") == "People Search Site") < 100:
+        fail(f"{a.optery}: fewer than 100 people-search sites; the Optery file looks broken")
+    if a.ddg and len(ddg) < 20:
+        fail(f"{a.ddg}: only {len(ddg)} DuckDuckGo broker definitions; the folder looks moved or empty")
 
     sources = []
     seen_ids, seen_domains = set(), set()
@@ -307,21 +369,23 @@ def main():
     known_emails = {x["email"].lower() for x in sources if x.get("email")}
     ca_added = 0
     for b in registry:
-        d = b["domain"]
+        # Cleaned here too, so a registry file written by an older importer ("intelius.com;") can't add a
+        # broken address or a second copy of a site the catalog already has.
+        d, email, page = clean_domain(b.get("domain")), text(b.get("email")), clean_page(b.get("privacyPage"))
         sid = slug(d)
-        if d in seen_domains or sid in seen_ids or b["email"].lower() in known_emails:
+        if not d or not EMAIL.fullmatch(email) or d in seen_domains or sid in seen_ids or email.lower() in known_emails:
             continue
-        s = {"id": sid, "name": b["name"], "website": "https://" + d, "category": "other", "channel": "email",
-             "email": b["email"], "requiredFields": ["full_name"], "verification": "unknown", "confidence": "listed",
+        s = {"id": sid, "name": text(b.get("name")) or d, "website": "https://" + d, "category": "other", "channel": "email",
+             "email": email, "requiredFields": ["full_name"], "verification": "unknown", "confidence": "listed",
              "relistDays": 90, "flags": ["ca_registry"]}
-        if b.get("privacyPage", "").startswith("https://"):
-            s["notes"] = f"Registered data broker (California Data Broker Registry). Privacy rights page: {b['privacyPage']}"
+        if page:
+            s["notes"] = f"Registered data broker (California Data Broker Registry). Privacy rights page: {page}"
         else:
             s["notes"] = "Registered data broker (California Data Broker Registry)."
         check_source(s)
         seen_ids.add(sid)
         seen_domains.add(d)
-        known_emails.add(b["email"].lower())
+        known_emails.add(email.lower())
         sources.append(s)
         ca_added += 1
 
@@ -334,21 +398,21 @@ def main():
     state_names = {"TX": "Texas", "VT": "Vermont", "OR": "Oregon"}
     st_added = 0
     for b in state_reg:
-        d = b["domain"]
+        d, email, page = clean_domain(b.get("domain")), text(b.get("email")), clean_page(b.get("privacyPage"))
         sid = slug(d)
-        if d in seen_domains or sid in seen_ids or b["email"].lower() in known_emails:
+        if not d or not EMAIL.fullmatch(email) or d in seen_domains or sid in seen_ids or email.lower() in known_emails:
             continue
         where = ", ".join(state_names.get(x, x) for x in b.get("states", []))
-        s = {"id": sid, "name": b["name"], "website": "https://" + d, "category": "other", "channel": "email",
-             "email": b["email"], "requiredFields": ["full_name"], "verification": "unknown", "confidence": "listed",
+        s = {"id": sid, "name": text(b.get("name")) or d, "website": "https://" + d, "category": "other", "channel": "email",
+             "email": email, "requiredFields": ["full_name"], "verification": "unknown", "confidence": "listed",
              "relistDays": 90, "flags": ["state_registry"]}
         s["notes"] = f"Registered data broker ({where} data broker {'registries' if ',' in where else 'registry'})."
-        if b.get("privacyPage", "").startswith("https://"):
-            s["notes"] += f" Opt-out page: {b['privacyPage']}"
+        if page:
+            s["notes"] += f" Opt-out page: {page}"
         check_source(s)
         seen_ids.add(sid)
         seen_domains.add(d)
-        known_emails.add(b["email"].lower())
+        known_emails.add(email.lower())
         sources.append(s)
         st_added += 1
 
@@ -367,6 +431,9 @@ def main():
             else:
                 by_id[sid][k] = v
         check_source(by_id[sid])
+    # An override may change an id; two sources with one id would confuse the app.
+    if len({x["id"] for x in sources}) != len(sources):
+        fail("overrides.json: two sources now share one id")
 
     for law in laws:
         if not 7 <= law["responseDays"] <= 365:
@@ -389,9 +456,12 @@ def main():
         "laws": laws,
         "sources": sources,
     }
-    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+    # Written next to the old file first and then swapped in, so a crash never leaves half a catalog.
+    tmp = a.out + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
+    os.replace(tmp, a.out)
     prepared = sum(1 for x in sources if x["confidence"] in ("untested", "tested"))
     searchable = sum(1 for x in sources if "${" in x.get("searchUrl", ""))
     print(f"catalog v{a.version}: {len(curated)} curated + {added} from Optery + {ddg_added} from DuckDuckGo + {ca_added} from the California registry + {st_added} from the TX/VT/OR registries = {len(sources)} sources; "

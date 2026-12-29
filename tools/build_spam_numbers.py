@@ -29,7 +29,8 @@ AGENT = "data-removal-catalog (+https://github.com/nnb101-code/data-removal-cata
 
 def normalize(raw: str) -> str | None:
     """A 10-digit US number, or None. Drops a leading country code 1."""
-    digits = "".join(ch for ch in raw if ch.isdigit())
+    # Only 0-9: str.isdigit() also accepts digits such as "²" or "٢", which the ASCII output can't hold.
+    digits = "".join(ch for ch in raw if "0" <= ch <= "9")
     if len(digits) == 11 and digits.startswith("1"):
         digits = digits[1:]
     if len(digits) != 10 or digits[0] in "01" or digits[3] in "01":
@@ -131,6 +132,13 @@ def fetch_api(day: dt.date, key: str) -> list[str] | None:
     return out
 
 
+def write_whole(path: str, content: str, encoding: str) -> None:
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding=encoding) as f:
+        f.write(content)
+    os.replace(tmp, path)
+
+
 def main() -> int:
     out_file = sys.argv[1]
     days_file = sys.argv[2] if len(sys.argv) > 2 else "days.json"
@@ -181,10 +189,10 @@ def main() -> int:
     # Spam numbers are reported again and again. A real person's number that a robocaller faked once gets a few
     # reports on one day; so a number is kept when reported on 2+ different days, or [min_reports]+ times in all.
     keep = sorted(n for n, c in counts.items() if days_seen[n] >= 2 or c >= min_reports)
-    with open(days_file, "w", encoding="utf-8") as f:
-        json.dump(known, f, separators=(",", ":"))
-    with open(out_file, "w", encoding="ascii") as f:
-        f.write("\n".join(keep) + "\n")
+    # The list first, then the record of days read, each written whole and then swapped in: a failed
+    # write never leaves a record that says a day was read when its numbers never reached the list.
+    write_whole(out_file, "\n".join(keep) + "\n", "ascii")
+    write_whole(days_file, json.dumps(known, separators=(",", ":")), "utf-8")
     print(f"{fetched} new days, {len(known)} days kept, {len(counts)} numbers, {len(keep)} kept")
     return 0
 
