@@ -3,11 +3,11 @@
     "id": "beenverified", "name": "BeenVerified", "website": "https://www.beenverified.com",
     "category": "people_search", "priority": "crucial", "owner": "BeenVerified",
     "sisterSites": ["PeopleLooker", "PeopleSmart"],
-    "channel": "web_form", "optOutUrl": "https://www.beenverified.com/app/optout/search",
+    "channel": "web_form", "optOutUrl": "https://www.beenverified.com/app/optout/search", "email": "privacy@beenverified.com",
     "searchUrl": "https://www.beenverified.com/app/optout/search",
     "requiredFields": ["full_name", "city_state", "email"], "verification": "email_link",
     "flags": ["one_optout_per_email"],
-    "notes": "Separate opt-outs for people search and property search (https://www.beenverified.com/app/optout/address-search). One opt-out per email address; confirm by email link."
+    "notes": "Separate opt-outs for people search and property search (https://www.beenverified.com/app/optout/address-search). One opt-out per email address; confirm by email link. When the form can't be done, or for more listings, the request goes to privacy@beenverified.com (the contact in the California Data Broker Registry, 2026)."
   },
   {
     "id": "checkpeople", "name": "CheckPeople", "website": "https://checkpeople.com",
@@ -30,10 +30,11 @@
     "id": "intelius", "name": "Intelius", "website": "https://www.intelius.com",
     "category": "people_search", "priority": "crucial", "owner": "PeopleConnect",
     "sisterSites": ["Addresses.com", "AnyWho", "Classmates", "Instant Checkmate", "PeopleFinder", "PeopleLookup", "TruthFinder", "US Search", "ZabaSearch"],
-    "channel": "email", "email": "support@mailer.intelius.com", "phone": "1-888-245-1655",
+    "channel": "guided", "phone": "1-888-245-1655",
     "optOutUrl": "https://suppression.peopleconnect.us/login",
-    "requiredFields": ["full_name", "email", "address"], "verification": "email_link",
-    "notes": "One suppression covers the PeopleConnect family of sites. May ask to confirm address, phone or past emails; send only what the site already shows."
+    "requiredFields": ["full_name", "email", "birth_date"], "verification": "email_link",
+    "flags": ["asks_birth_date"],
+    "notes": "One suppression covers the PeopleConnect family of sites. May ask to confirm address, phone or past emails; send only what the site already shows. No deletion email: PeopleConnect says deleting your user data also removes your suppression."
   },
   {
     "id": "menstoppingviolence", "name": "Men Stopping Violence (people pages)", "website": "https://www.menstoppingviolence.org",
@@ -63,11 +64,11 @@
   {
     "id": "spokeo", "name": "Spokeo", "website": "https://www.spokeo.com",
     "category": "people_search", "priority": "crucial",
-    "channel": "web_form", "optOutUrl": "https://www.spokeo.com/optout",
+    "channel": "web_form", "optOutUrl": "https://www.spokeo.com/optout", "email": "privacy@spokeo.com",
     "searchUrl": "https://www.spokeo.com/search",
     "requiredFields": ["profile_url", "email"], "verification": "email_link",
-    "flags": ["paid_access"],
-    "notes": "Enter the profile URL and an email in the 'opt out your information' section, then confirm by email link. Paid views may keep data after removal."
+    "flags": ["one_optout_per_listing", "paid_access"],
+    "notes": "Enter the profile URL and an email in the 'opt out your information' section, then confirm by email link. Each listing has its own URL and must be opted out separately (Spokeo's opt-out page). When the form can't be done, the request goes to privacy@spokeo.com, the address on that page. Paid views may keep data after removal."
   },
   {
     "id": "thatsthem", "name": "That's Them", "website": "https://thatsthem.com",
